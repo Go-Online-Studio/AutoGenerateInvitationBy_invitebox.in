@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sourabh &amp; Tejaswini — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="style.css">
+  <link rel="preload" as="image" href="media/maroon_silk_folds.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../../common/FrameBanner.svg" fetchpriority="high">
+  <link rel="preload" as="image" href="../../common/coupleImages8.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Minimal First-Section Asset Loader (Max 3s) -->
+  <div id="page-loader" class="page-loader" role="status" aria-label="Loading invitation">
+    <div class="loader-ring"><span>S &amp; T</span></div>
+  </div>
+
+  <!-- Shared SVG ClipPath for FrameBanner.svg Inner Arch -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <clipPath id="arch-inner-clip">
+        <path d="M181.83,72.77c-1.77-6.7-7.6-11.37-14.53-11.63,2.3-14.3-11.53-26.63-25.47-23.23.5-10.67-9.73-17.67-19.7-16.97-.8.07-3.7.9-4,.83-.2-.03-.3-.67-.53-.93-.7-.73-4.8-1.4-6.07-1.8-6.57-2-13.37-5.07-17.27-11-3.63,5.63-10.07,8.87-16.3,10.77-1.43.47-5.93,1.27-6.73,1.97-.33.3-.43.73-.8,1-10.77-3.3-24.07,4.13-23.53,16.2-13.83-3.43-28.07,8.97-25.47,23.23-9.2.4-14.87,7.4-15.37,16.27v114.57l.3.7h176.07v-116.87l.03-.1c0-.53-.47-2.37-.63-3Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Landscape Orientation Lock Warning -->
+  <div id="landscape-warning" role="alert">
+    <svg viewBox="0 0 24 24" width="56" height="56" fill="currentColor">
+      <path d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm1 18H7V5h10v14z"/>
+    </svg>
+    <h2>Please Rotate Your Device</h2>
+    <p>This invitation is crafted exclusively for portrait viewing.</p>
+  </div>
+
+  <!-- Single Global Petals / Gold Dust Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Music Floating Action Button (Hidden until intro completes) -->
+  <button id="music-fab" aria-label="Toggle Background Music">
+    <svg id="icon-sound-on" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+    <svg id="icon-sound-off" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+  </button>
+
+  <audio id="bg-audio" loop preload="metadata">
+    <source src="../../common/alex-morgan-wedding-instrumental.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 9:16 Mobile Container -->
+  <main id="app">
+
+    <!-- INTRO OVERLAY: Switchable Opening Style (door | envelope | ribbon) -->
+    <div id="intro-overlay" data-opening="door" role="button" tabindex="0" aria-label="Tap anywhere to open wedding invitation">
+
+      <!-- OPENING STYLE: DOOR -->
+      <div class="opening-style" data-opening-id="door">
+        <div class="door-panel left" id="door-left">
+          <div class="door-frame"></div>
+          <div class="door-handle"></div>
+        </div>
+        <div class="door-panel right" id="door-right">
+          <div class="door-frame"></div>
+          <div class="door-handle"></div>
+        </div>
+        <div class="intro-seal" id="intro-seal">
+          <span class="seal-initials">S &amp; T</span>
+          <span class="seal-hint">Tap to Open</span>
+        </div>
+      </div>
+
+      <!-- OPENING STYLE: ENVELOPE -->
+      <div class="opening-style" data-opening-id="envelope">
+        <div class="envelope-stage">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope-label">
+              <div class="env-back"></div>
+
+              <div class="env-letter">
+                <div class="env-letter-inner">
+                  <div class="env-names">Sourabh<span class="env-amp">&amp;</span>Tejaswini</div>
+                  <div class="env-divider"><span></span><i></i><span></span></div>
+                  <div class="env-date">08 &middot; May &middot; 2026</div>
+                </div>
+              </div>
+
+              <div class="env-flap env-flap-left"></div>
+              <div class="env-flap env-flap-right"></div>
+              <div class="env-flap env-flap-bottom"></div>
+              <div class="env-flap env-flap-top"></div>
+            </div>
+
+            <div class="env-seal-wrap">
+              <span class="env-seal-label">Tap the seal to open</span>
+              <div class="env-seal" id="env-open-btn">
+                <span class="seal-initials">S &amp; T</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="env-monogram">S &amp; T</span>
+          <span class="env-tagline">08 &middot; May &middot; 2026</span>
+        </div>
+      </div>
+
+      <!-- OPENING STYLE: RIBBON & GIFT WRAPPER -->
+      <div class="opening-style" data-opening-id="ribbon">
+        <div class="ribbon-stage" id="ribbon-stage">
+          <div class="gift-wrapper-layer" id="gift-wrapper-layer">
+            <svg class="gift-wrapper-svg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="giftPaperGrad" cx="50%" cy="45%" r="70%">
+                  <stop offset="0%" stop-color="var(--gift-paper-bg)" />
+                  <stop offset="100%" stop-color="var(--gift-paper-bg-deep)" />
+                </radialGradient>
+                <pattern id="giftDamaskPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M30 4 L34 26 L56 30 L34 34 L30 56 L26 34 L4 30 L26 26 Z" fill="none" stroke="var(--gift-paper-pattern)" stroke-width="1" />
+                  <circle cx="30" cy="30" r="3" fill="var(--gift-paper-pattern)" />
+                </pattern>
+              </defs>
+              <rect width="360" height="640" fill="url(#giftPaperGrad)" />
+              <rect width="360" height="640" fill="url(#giftDamaskPattern)" />
+              <rect x="14" y="14" width="332" height="612" fill="none" stroke="var(--gift-paper-border)" stroke-width="1" />
+            </svg>
+            <div class="gift-wrapper-crest">
+              <span class="seal-initials">S &amp; T</span>
+              <span class="gift-wrapper-date">08 &middot; May &middot; 2026</span>
+            </div>
+          </div>
+
+          <svg class="ribbon-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="ribbonSatin" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--ribbon-satin-dark)" />
+                <stop offset="22%" stop-color="var(--ribbon-satin-mid)" />
+                <stop offset="50%" stop-color="var(--ribbon-satin-bright)" />
+                <stop offset="78%" stop-color="var(--ribbon-satin-mid)" />
+                <stop offset="100%" stop-color="var(--ribbon-satin-deep)" />
+              </linearGradient>
+
+              <linearGradient id="ribbonFold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--ribbon-fold-dark)" />
+                <stop offset="50%" stop-color="var(--ribbon-fold-mid)" />
+                <stop offset="100%" stop-color="var(--ribbon-satin-deep)" />
+              </linearGradient>
+
+              <linearGradient id="ribbonGoldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--ribbon-trim-a)" />
+                <stop offset="50%" stop-color="var(--ribbon-trim-b)" />
+                <stop offset="100%" stop-color="var(--ribbon-trim-c)" />
+              </linearGradient>
+
+              <filter id="ribbonShadow" x="-10%" y="-10%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="var(--ribbon-shadow)" flood-opacity="0.45" />
+              </filter>
+            </defs>
+
+            <!-- LEFT CONNECTED ASSEMBLY -->
+            <g class="side-left" filter="url(#ribbonShadow)">
+              <rect x="-1500" y="112" width="2001" height="36" fill="url(#ribbonSatin)" />
+              <line x1="-1500" y1="115" x2="500" y2="115" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <line x1="-1500" y1="145" x2="500" y2="145" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <g class="tail-left">
+                <path d="M 488 122 L 432 232 L 456 220 L 474 238 L 502 124 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+              <g class="bow-loop-left">
+                <path d="M 496 122 C 445 78, 392 88, 396 128 C 400 162, 448 164, 496 138 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.8" />
+                <path d="M 494 128 C 455 108, 425 115, 425 130 C 425 142, 455 144, 494 134 Z" fill="url(#ribbonFold)" />
+              </g>
+            </g>
+
+            <!-- RIGHT CONNECTED ASSEMBLY -->
+            <g class="side-right" filter="url(#ribbonShadow)">
+              <rect x="499" y="112" width="2001" height="36" fill="url(#ribbonSatin)" />
+              <line x1="500" y1="115" x2="2500" y2="115" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <line x1="500" y1="145" x2="2500" y2="145" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <g class="tail-right">
+                <path d="M 512 122 L 568 232 L 544 220 L 526 238 L 498 124 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+              <g class="bow-loop-right">
+                <path d="M 504 122 C 555 78, 608 88, 604 128 C 600 162, 552 164, 504 138 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.8" />
+                <path d="M 506 128 C 545 108, 575 115, 575 130 C 575 142, 545 144, 506 134 Z" fill="url(#ribbonFold)" />
+              </g>
+            </g>
+
+            <!-- CENTER KNOT -->
+            <g class="center-knot" filter="url(#ribbonShadow)">
+              <rect x="486" y="110" width="28" height="40" rx="8" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.8" />
+            </g>
+          </svg>
+
+          <span class="ribbon-hint">Tap to Untie Ribbon</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 1: HERO (Ganesha + Scalloped Arch Couple Photo + Names — No Date) -->
+    <section class="inv-section sec-odd sec-hero" id="sec-hero">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/CornerIcon.svg" class="corner-orn tl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn tr" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn bl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn br" fetchpriority="high" decoding="async" alt="">
+      </div>
+
+      <div class="hero-stack">
+        <!-- Lord Ganesha Gold Emblem -->
+        <svg class="ganesha-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Lord Ganesha Emblem" viewBox="0 0 375 487.5" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <clipPath id="cf348699c6"><path d="M 145 279 L 366 279 L 366 484.753906 L 145 484.753906 Z M 145 279" clip-rule="nonzero"></path></clipPath>
+            <clipPath id="5654ef6f21"><path d="M 1.691406 249 L 162 249 L 162 422 L 1.691406 422 Z M 1.691406 249" clip-rule="nonzero"></path></clipPath>
+          </defs>
+          <path fill="var(--gold-lt)" d="M 238.546875 228.703125 C 247.621094 227.949219 262.375 223.148438 273.121094 231.949219 C 289.042969 244.988281 280.875 268.796875 260.898438 272.949219 C 254.382812 274.300781 246.464844 273.363281 239.503906 273.449219 C 233.320312 273.523438 225.414062 275 219.640625 275.476562 C 222.296875 279.101562 218.941406 276.089844 223.335938 277.753906 C 240.25 284.164062 251.039062 295.082031 256.601562 313.15625 C 261.945312 330.523438 262.59375 344.375 254.484375 360.085938 L 246.890625 370.402344 C 246.75 370.550781 246.554688 370.769531 246.410156 370.917969 L 245.414062 371.914062 C 222.085938 394.378906 176.335938 392.363281 154.78125 365.214844 C 131.417969 335.789062 134.332031 290.261719 145.613281 256.191406 C 147.507812 250.46875 149.71875 247.003906 150.96875 241.640625 C 132.519531 253.996094 119.09375 292.050781 121.953125 317.417969 C 123.527344 331.359375 123.804688 346.910156 131.859375 360.273438 C 155.550781 399.574219 193.714844 416.238281 237.84375 397.183594 C 249.59375 392.109375 261.417969 383.796875 269.109375 374.710938 C 287.21875 353.316406 288.664062 321.574219 277.355469 296.382812 C 276.097656 293.582031 274.152344 291.304688 273.378906 288.417969 C 279.992188 284.917969 285.652344 279.332031 290.042969 273.234375 C 306.109375 250.910156 296.550781 222.753906 276.945312 218.167969 C 263.074219 214.925781 243.175781 222.386719 238.546875 228.707031 Z" fill-rule="evenodd"></path>
+          <g clip-path="url(#cf348699c6)"><path fill="var(--gold-lt)" d="M 282.335938 288.417969 C 294.382812 294.195312 302.21875 295.898438 314.890625 306.621094 C 336.617188 325.011719 352.019531 361.023438 325.566406 383.398438 C 303.386719 402.15625 264.585938 409.988281 236.5625 409.835938 C 216.617188 409.730469 185.839844 413.644531 169.585938 420.484375 C 155.632812 426.355469 145 432.453125 145 449.640625 C 145 464.746094 157.679688 478.300781 166.894531 484.472656 C 165.53125 479.363281 143.710938 454.738281 159.632812 438.398438 C 169.40625 428.367188 192.433594 426.679688 206.667969 425.71875 C 253.257812 422.578125 333.433594 426.039062 356.988281 378.992188 C 370.527344 351.949219 366.382812 323.4375 348.742188 299.636719 C 340.304688 288.25 322.617188 279.460938 307.214844 279.460938 C 299.042969 279.460938 285.585938 283.980469 282.335938 288.417969 Z" fill-rule="evenodd"></path></g>
+          <g clip-path="url(#5654ef6f21)"><path fill="var(--gold-lt)" d="M 1.691406 317.277344 C 1.691406 338.820312 11.851562 362.644531 23.566406 378.003906 C 29.222656 385.421875 36.707031 392.585938 44.1875 398.183594 C 74.152344 420.601562 115.90625 426.503906 152.777344 417.609375 C 156.398438 416.734375 159.863281 416.613281 161.917969 413.8125 C 156.238281 413.8125 155.035156 414.808594 148.980469 414.808594 C 118.257812 414.808594 99.523438 414.085938 72.53125 397.707031 C 55.285156 387.246094 44.816406 377.5625 34.332031 360.269531 C 26.964844 348.121094 18.867188 317.992188 25.015625 299.800781 C 28.097656 290.6875 33.683594 282.320312 40.488281 277.453125 C 77.167969 251.207031 107.183594 282.339844 107.183594 303.34375 C 107.183594 314.683594 101.164062 320.792969 97.230469 328.222656 C 110.558594 327.113281 123.992188 306.246094 116.285156 283.296875 C 114.253906 277.261719 108.796875 269.121094 104.101562 264.628906 C 80.257812 241.808594 42.523438 245.964844 22.316406 265.253906 C 11.371094 275.699219 1.691406 296.097656 1.691406 317.277344 Z" fill-rule="evenodd"></path></g>
+          <path fill="var(--gold-lt)" d="M 127.085938 194.867188 C 127.085938 215.632812 122.300781 216.1875 122.109375 224.722656 C 129.859375 219.535156 134.054688 203.65625 134.054688 190.886719 C 134.054688 174.1875 119.316406 158.105469 112.839844 146.417969 C 100.554688 124.246094 83.179688 99.855469 101.914062 81.121094 C 117.308594 65.726562 146.988281 69.816406 146.988281 103.308594 C 146.988281 110.277344 143.703125 113.234375 141.019531 117.242188 C 135.996094 113.5625 139.449219 111.269531 129.078125 111.269531 C 118.507812 111.269531 113.882812 132.171875 137.039062 132.171875 C 171.03125 132.171875 165.957031 58.527344 119.125 58.527344 C 102.609375 58.527344 89.875 68.421875 84.261719 79.394531 C 69.585938 108.085938 92.1875 135.089844 108.460938 156.765625 C 115.160156 165.6875 127.085938 180.339844 127.085938 194.867188 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 40.503906 209.796875 C 40.503906 242.796875 66.988281 260.941406 92.191406 238.59375 L 93.246094 237.65625 C 111.351562 220.402344 109.277344 193.871094 102.207031 193.871094 C 93.765625 193.871094 73.960938 216.820312 75.59375 223.667969 C 76.457031 227.285156 77.941406 226.308594 80.710938 224.277344 C 86.605469 219.960938 85.988281 218.089844 92.253906 214.773438 C 92.253906 222.414062 91.652344 222.464844 88.074219 226.515625 C 84.527344 230.527344 80.019531 236.671875 70.605469 236.183594 C 50.4375 235.136719 49.980469 194.71875 65.640625 176.21875 C 68.105469 173.308594 74.070312 169.25 78.828125 168.546875 C 94.667969 166.207031 89.765625 187.917969 89.269531 193.871094 C 94.5 192.476562 101.210938 179.488281 101.210938 170.984375 C 101.210938 160.210938 96.863281 154.066406 82.300781 154.066406 C 56.199219 154.066406 40.503906 183.164062 40.503906 209.796875 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 225.609375 149.089844 C 233.023438 138.972656 249.914062 155.058594 239.542969 155.058594 C 234.367188 155.058594 233.914062 155.449219 229.480469 153.179688 C 224.671875 150.71875 227.484375 152.65625 225.609375 149.089844 Z M 227.601562 139.136719 C 228.457031 135.933594 227.964844 136.476562 230.726562 135.296875 C 236.007812 133.046875 240.128906 134.957031 242.527344 135.15625 C 242.527344 142.820312 243.421875 142.121094 233.570312 142.121094 C 229.886719 142.121094 229.074219 141.152344 227.601562 139.136719 Z M 222.625 138.140625 L 223.621094 144.113281 C 213.679688 146.765625 218.089844 159.039062 241.535156 159.039062 C 241.230469 172.640625 235.007812 199.609375 230.597656 210.800781 C 224.921875 225.214844 208.007812 256.90625 198.148438 271.902344 C 193.886719 278.382812 189.683594 284.765625 186.136719 291.734375 C 174.78125 314.0625 162.082031 348.292969 177.566406 372.289062 C 178.742188 374.109375 177.964844 373 178.835938 374.003906 C 178.835938 367.695312 176.847656 361.921875 176.847656 349.121094 C 176.847656 320.042969 191.992188 298.992188 205.707031 278.464844 C 226.9375 246.683594 248.386719 214.097656 252.328125 174.808594 L 253.035156 164.386719 C 253.84375 157.070312 253.101562 143.59375 252.210938 136.421875 C 251.453125 130.324219 252.433594 122.21875 246.507812 122.21875 C 242.632812 122.21875 243.035156 124.65625 242.5 128.238281 C 241.644531 133.957031 242.652344 131.363281 236.628906 131.238281 C 231.742188 131.136719 222.625 133.691406 222.625 138.140625 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 154.953125 23.695312 C 160.53125 27.429688 158.410156 26.003906 166.332031 21.023438 C 169.371094 19.113281 173.371094 17.417969 170.992188 22.5625 C 168.816406 27.257812 162.949219 28.78125 159.613281 37.328125 C 150.332031 61.125 187.84375 70.316406 202.464844 58.269531 C 217.453125 45.917969 210.359375 23.695312 194.757812 23.695312 C 179.007812 23.695312 179.683594 37.15625 183.816406 41.597656 C 185.871094 43.808594 188.570312 44.054688 190.777344 45.589844 C 188.101562 46.210938 184.0625 48.574219 181.820312 48.574219 C 173.359375 48.574219 166.320312 42.496094 174.6875 31.488281 C 178.320312 26.707031 184.050781 19.191406 181.953125 12.707031 C 177.207031 -1.964844 155.691406 14.8125 154.949219 23.695312 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 263.429688 137.144531 C 277.121094 127.976562 277.375 125.203125 295.273438 125.203125 C 310.230469 125.203125 322.59375 143.375 312.628906 158.484375 C 308.695312 164.449219 309.160156 162.933594 304.46875 167.242188 C 302.890625 168.691406 302.085938 169.738281 300.519531 171.25 C 290.730469 180.703125 267.125 197.027344 258.179688 205.542969 C 255.167969 208.40625 252.695312 211.480469 250.488281 214.773438 C 255.339844 213.476562 277.640625 198.019531 283.753906 194.292969 C 289.738281 190.644531 294.511719 187.738281 299.96875 183.640625 C 305.230469 179.691406 310.828125 176.707031 315.445312 172.246094 C 346.207031 142.550781 326.726562 113.261719 292.289062 113.261719 C 282.390625 113.261719 279.058594 115.605469 272.957031 119.804688 C 267.3125 123.691406 263.429688 128.046875 263.429688 137.144531 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 300.25 238.65625 C 300.25 269.144531 327.570312 283.789062 355.152344 268.679688 C 379.113281 255.554688 369.84375 239.4375 356.195312 251.808594 C 349.597656 257.785156 335.132812 265.566406 326.507812 260.183594 C 312.523438 251.453125 325.152344 228.097656 311.199219 218.753906 C 303.808594 220.472656 300.25 229.625 300.25 238.65625 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 176.847656 115.253906 C 176.847656 128.242188 228.574219 125.242188 249.839844 114.601562 C 272.980469 103.019531 265.429688 92.363281 259.449219 92.363281 C 244.214844 92.363281 244.40625 112.078125 186.804688 111.207031 C 182.25 111.140625 176.847656 110.960938 176.847656 115.253906 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 164.902344 92.363281 C 164.902344 111.253906 252.480469 98.828125 252.480469 76.4375 C 252.480469 72.074219 252.617188 67.738281 243.503906 70.363281 C 237.144531 72.191406 219.507812 89.847656 176.847656 89.378906 C 171.984375 89.328125 164.902344 87.835938 164.902344 92.363281 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 169.878906 68.476562 C 164.796875 68.476562 156.679688 67.613281 152.960938 68.476562 C 152.960938 73.179688 153.417969 76.457031 159.753906 78.605469 C 176.132812 84.148438 241.535156 76.34375 241.535156 52.554688 C 241.535156 48.867188 237.625 48.574219 234.566406 48.574219 C 226.671875 48.574219 211.621094 68.476562 169.878906 68.476562 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 329.109375 236.667969 C 329.109375 259.128906 357.972656 256.121094 357.972656 238.65625 C 357.972656 218.398438 329.109375 220.566406 329.109375 236.667969 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 193.765625 189.890625 C 200.230469 189.890625 199.234375 187.488281 201.726562 190.886719 L 193.765625 190.886719 Z M 191.773438 188.898438 L 192.070312 189.195312 C 192.050781 189.175781 191.675781 188.996094 191.773438 188.898438 Z M 187.792969 185.910156 C 184.339844 183.597656 181.820312 178.878906 181.820312 172.972656 C 184.597656 174.832031 186.054688 176.953125 189.785156 177.949219 C 187.433594 181.460938 187.792969 180.113281 187.792969 185.910156 Z M 204.710938 196.859375 C 206.402344 190.519531 214.496094 179.125 194.785156 168.96875 C 181.738281 162.246094 186.753906 164.015625 177.839844 158.046875 C 180.917969 169.5625 203.292969 169.855469 204.710938 186.90625 C 198.667969 179.953125 200.574219 178.765625 187.792969 171.980469 C 172.949219 164.097656 177.496094 159.183594 171.871094 155.058594 C 173.414062 161.691406 172.820312 163.117188 176.589844 168.253906 C 181.195312 174.523438 176.585938 189.628906 197.503906 194.117188 C 202.519531 195.191406 204.398438 196.746094 204.710938 196.859375 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 147.984375 228.703125 C 149.839844 235.644531 185.859375 267.71875 168.542969 234.023438 C 166.449219 229.953125 164.898438 226.484375 162.914062 222.734375 C 158.378906 223.945312 156.996094 228.503906 147.984375 228.703125 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 212.671875 193.871094 C 219.117188 189.148438 219.5 170.617188 207.425781 160.304688 C 200.457031 154.351562 183.320312 144.300781 174.855469 144.113281 C 177.667969 146.554688 178.816406 146.382812 182.121094 147.792969 C 188.234375 150.40625 197.308594 157.074219 201.980469 161.769531 C 205.878906 165.695312 209.054688 168.660156 211.300781 174.34375 C 214.785156 183.167969 213.425781 184.824219 212.671875 193.871094 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 138.035156 216.761719 L 138.035156 220.742188 C 141.941406 221.070312 141.851562 221.519531 145.996094 227.710938 C 151.332031 225.148438 147.796875 228.214844 161.917969 220.742188 C 161.480469 215.476562 159.953125 218.484375 161.980469 213.820312 C 163.789062 209.648438 164.261719 213.59375 162.914062 207.804688 C 155.648438 209.746094 158.964844 216.761719 138.035156 216.761719 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 212.671875 193.871094 L 211.675781 193.871094 L 212.507812 195.035156 Z" fill-rule="evenodd"></path>
+        </svg>
+
+        <!-- Scalloped Arch Couple Portrait Frame -->
+        <div class="arch-photo-wrap hero-arch-frame">
+          <img src="../../common/FrameBanner.svg" class="arch-frame-border" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+          <svg class="arch-photo-svg" viewBox="0 0 188.5 200" preserveAspectRatio="none" role="img" aria-label="Sourabh and Tejaswini">
+            <image href="../../common/coupleImages8.webp" x="5" y="8" width="188.5" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+          </svg>
+          <img src="media/PetalsBranch.svg" class="arch-petal-left" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+          <img src="media/PetalsBranch.svg" class="arch-petal-right" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+        </div>
+
+        <!-- Couple Names Below Arch -->
+        <div class="hero-names-block">
+          <h1 class="couple-name">Sourabh <span class="couple-amp">&amp;</span></h1>
+          <div class="name-divider">
+            <span class="line"></span>
+            <span class="diamond"></span>
+            <span class="line"></span>
+          </div>
+          <h1 class="couple-name">Tejaswini</h1>
+        </div>
+      </div>
+
+      <!-- Scroll Down Cue (Appears after intro opens) -->
+      <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scroll to next section">
+        <span>Scroll Down</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- SECTION 2: BLESSING & FAMILIES (Even Section — Warm Cream Parchment) -->
+    <section class="inv-section sec-even sec-families" id="sec-families">
+      <div class="sec-frame frame-even" aria-hidden="true">
+        <img src="media/CornerIcon.svg" class="corner-orn tl even-corner" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn tr even-corner" alt="">
+        <span class="lotus-icon apex-lotus"></span>
+        <img src="media/PetalsBranch.svg" class="petal-sprig bl" alt="">
+        <img src="media/PetalsBranch.svg" class="petal-sprig br" alt="">
+      </div>
+
+      <p class="eyebrow reveal">With Divine Blessings</p>
+      <p class="blessing-shloka reveal">॥ श्री गणेशाय नमः ॥</p>
+      <p class="blessing-verse reveal">
+        With the grace of the Almighty and the blessings of our beloved elders, we joyfully invite you to witness the sacred union of
+      </p>
+
+      <div class="family-cards">
+        <div class="family-card reveal">
+          <h2 class="family-person">Sourabh</h2>
+          <p class="family-parents">Son of Mr. Kamlesh M. Mehra &amp; Mrs. Madhu Mehra</p>
+          <p class="family-grand">Grandson of Late Shri Motilalji Mehra &amp; Late Smt. Jayawanti</p>
+        </div>
+
+        <div class="family-ampersand lotus-divider reveal" aria-hidden="true">
+          <span class="line"></span>
+          <span class="lotus-icon"></span>
+          <span class="line"></span>
+        </div>
+
+        <div class="family-card reveal">
+          <h2 class="family-person">Tejaswini</h2>
+          <p class="family-parents">Daughter of Mr. Kedar M. Ghasari &amp; Mrs. Shail Ghasari</p>
+          <p class="family-grand">Granddaughter of Late Shri Marutrao Ghasari &amp; Smt. Chanda</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SAVE OUR DATE & SINGLE-SCRATCH REVEAL (Odd Section — Maroon Silk) -->
+    <section class="inv-section sec-odd sec-date-reveal" id="sec-date">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/CornerIcon.svg" class="corner-orn tl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn tr" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn bl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn br" fetchpriority="high" decoding="async" alt="">
+      </div>
+
+      <p class="eyebrow reveal">A Cordial Invitation</p>
+      <h2 class="sec-heading reveal">Save Our Date</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <span class="lotus-icon"></span>
+        <span class="line"></span>
+      </div>
+
+      <p class="custom-msg reveal">
+        Two hearts, two families, and a lifetime of cherished memories begin with your blessings and presence. Swipe across the golden foil below to unveil our wedding date.
+      </p>
+
+      <div class="scratch-box reveal" id="scratch-box">
+        <div class="scratch-underlying">
+          <span class="reveal-tag">THE AUSPICIOUS DAY</span>
+          <strong class="reveal-date">08 &middot; MAY &middot; 2026</strong>
+          <span class="reveal-day">Friday &middot; Muhurat 11:30 AM</span>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <p class="scratch-instruction reveal">✦ Swipe once to reveal ✦</p>
+    </section>
+
+    <!-- SECTION 4: WEDDING EVENTS CAROUSEL (Even Section — Warm Cream Parchment) -->
+    <section class="inv-section sec-even sec-events" id="sec-events">
+      <div class="sec-frame frame-even" aria-hidden="true">
+        <img src="media/CornerIcon.svg" class="corner-orn tl even-corner" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn tr even-corner" alt="">
+        <span class="lotus-icon apex-lotus"></span>
+        <img src="media/PetalsBranch.svg" class="petal-sprig bl" alt="">
+        <img src="media/PetalsBranch.svg" class="petal-sprig br" alt="">
+      </div>
+
+      <p class="eyebrow reveal">The Celebration Unfolds</p>
+      <h2 class="sec-heading reveal">Wedding Events</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <span class="lotus-icon"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="carousel-viewport" id="events-viewport" role="region" aria-roledescription="carousel" aria-label="Wedding Events">
+        <div class="carousel-track events-carousel" id="events-carousel">
+          <!-- Event 1: Mehndi -->
+          <article class="event-card">
+            <div class="event-svg-wrap">
+              <span class="event-svg-icon" style="--icon-url: url('media/Mehndi.svg')" aria-hidden="true"></span>
+            </div>
+            <h3 class="event-name">Mehndi</h3>
+            <span class="event-date">06 MAY 2026 &middot; 4:00 PM</span>
+            <p class="event-venue">The Courtyard Lawns, Belagavi</p>
+          </article>
+
+          <!-- Event 2: Haldi -->
+          <article class="event-card">
+            <div class="event-svg-wrap">
+              <span class="event-svg-icon" style="--icon-url: url('media/Haldi.svg')" aria-hidden="true"></span>
+            </div>
+            <h3 class="event-name">Haldi</h3>
+            <span class="event-date">07 MAY 2026 &middot; 10:30 AM</span>
+            <p class="event-venue">Poolside Pavilion, Belagavi</p>
+          </article>
+
+          <!-- Event 3: Sangeet -->
+          <article class="event-card">
+            <div class="event-svg-wrap">
+              <span class="event-svg-icon" style="--icon-url: url('media/Sangeet.svg')" aria-hidden="true"></span>
+            </div>
+            <h3 class="event-name">Sangeet</h3>
+            <span class="event-date">07 MAY 2026 &middot; 8:00 PM</span>
+            <p class="event-venue">Woodrow Banquets, Belagavi</p>
+          </article>
+
+          <!-- Event 4: Wedding -->
+          <article class="event-card">
+            <div class="event-svg-wrap">
+              <span class="event-svg-icon" style="--icon-url: url('media/Wedding.svg')" aria-hidden="true"></span>
+            </div>
+            <h3 class="event-name">Wedding</h3>
+            <span class="event-date">08 MAY 2026 &middot; 11:30 AM</span>
+            <p class="event-venue">The Grand Taj Palace, Belagavi</p>
+          </article>
+
+          <!-- Event 5: Reception -->
+          <article class="event-card">
+            <div class="event-svg-wrap">
+              <span class="event-svg-icon" style="--icon-url: url('media/Reception.svg')" aria-hidden="true"></span>
+            </div>
+            <h3 class="event-name">Reception</h3>
+            <span class="event-date">10 MAY 2026 &middot; 7:30 PM</span>
+            <p class="event-venue">Woodrow Grand Hall, Belagavi</p>
+          </article>
+        </div>
+      </div>
+      <div class="carousel-dots" id="events-dots" role="tablist" aria-label="Events pagination"></div>
+    </section>
+
+    <!-- SECTION 5: CHERISHED MOMENTS (Odd Section — Maroon Silk + Arch Frames) -->
+    <section class="inv-section sec-odd sec-gallery" id="sec-gallery">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/CornerIcon.svg" class="corner-orn tl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn tr" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn bl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn br" fetchpriority="high" decoding="async" alt="">
+      </div>
+
+      <p class="eyebrow reveal">A Glimpse of Us</p>
+      <h2 class="sec-heading reveal">Cherished Moments</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <span class="lotus-icon"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="carousel-viewport" id="gallery-viewport" role="region" aria-roledescription="carousel" aria-label="Cherished Moments">
+        <div class="carousel-track gallery-carousel" id="gallery-carousel">
+          <figure class="gallery-slide">
+            <div class="arch-photo-wrap gallery-arch-frame">
+              <img src="../../common/FrameBanner.svg" class="arch-frame-border" alt="" aria-hidden="true">
+              <svg class="arch-photo-svg" viewBox="0 0 188.5 200" preserveAspectRatio="none" role="img" aria-label="Moment 1 — Forever Begins Here">
+                <image href="../../common/coupleImages2.webp" x="0" y="0" width="188.5" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+              </svg>
+              <img src="media/PetalsBranch.svg" class="arch-petal-left" alt="" aria-hidden="true">
+              <img src="media/PetalsBranch.svg" class="arch-petal-right" alt="" aria-hidden="true">
+            </div>
+            <figcaption>Forever Begins Here</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <div class="arch-photo-wrap gallery-arch-frame">
+              <img src="../../common/FrameBanner.svg" class="arch-frame-border" alt="" aria-hidden="true">
+              <svg class="arch-photo-svg" viewBox="0 0 188.5 200" preserveAspectRatio="none" role="img" aria-label="Moment 2 — Hand in Hand">
+                <image href="../../common/coupleImages7.webp" x="0" y="0" width="188.5" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+              </svg>
+              <img src="media/PetalsBranch.svg" class="arch-petal-left" alt="" aria-hidden="true">
+              <img src="media/PetalsBranch.svg" class="arch-petal-right" alt="" aria-hidden="true">
+            </div>
+            <figcaption>Hand in Hand</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <div class="arch-photo-wrap gallery-arch-frame">
+              <img src="../../common/FrameBanner.svg" class="arch-frame-border" alt="" aria-hidden="true">
+              <svg class="arch-photo-svg" viewBox="0 0 188.5 200" preserveAspectRatio="none" role="img" aria-label="Moment 3 — Written in the Stars">
+                <image href="../../common/coupleImages9.webp" x="0" y="0" width="188.5" height="200" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+              </svg>
+              <img src="media/PetalsBranch.svg" class="arch-petal-left" alt="" aria-hidden="true">
+              <img src="media/PetalsBranch.svg" class="arch-petal-right" alt="" aria-hidden="true">
+            </div>
+            <figcaption>Written in the Stars</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="gallery-tap-hint" id="gallery-tap-hint" aria-hidden="true">✦ Tap photo to view ✦</p>
+      <div class="carousel-dots" id="gallery-dots" role="tablist" aria-label="Gallery pagination"></div>
+    </section>
+
+    <!-- SECTION 6: MAIN WEDDING VENUE & MAP (Even Section — Warm Cream Parchment) -->
+    <section class="inv-section sec-even sec-venue" id="sec-venue">
+      <div class="sec-frame frame-even" aria-hidden="true">
+        <img src="media/CornerIcon.svg" class="corner-orn tl even-corner" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn tr even-corner" alt="">
+        <span class="lotus-icon apex-lotus"></span>
+        <img src="media/PetalsBranch.svg" class="petal-sprig bl" alt="">
+        <img src="media/PetalsBranch.svg" class="petal-sprig br" alt="">
+      </div>
+
+      <p class="eyebrow reveal">Where to Find Us</p>
+      <h2 class="sec-heading reveal">The Wedding Venue</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <span class="lotus-icon"></span>
+        <span class="line"></span>
+      </div>
+
+      <div class="venue-card reveal">
+        <h3 class="venue-title">The Grand Taj Palace</h3>
+        <p class="venue-address">123 Royal Heritage Avenue, Khanapur Road,<br>Belagavi, Karnataka — 590001</p>
+
+        <div class="map-frame">
+          <iframe
+            title="Wedding Venue Location Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.7878549391553!2d73.1430041!3d22.3238616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc994e8d65d27%3A0x3d60e9c6c82737f!2sShriii%20events!5e0!3m2!1sen!2sin!4v1776253600297!5m2!1sen!2sin"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <a href="https://maps.app.goo.gl/q3iLttXVF8wMERGL9" target="_blank" rel="noopener noreferrer" class="gold-btn venue-map-btn">
+          Open in Google Maps ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE WHATSAPP RSVP FORM (Odd Section — Maroon Silk) -->
+    <section class="inv-section sec-odd sec-rsvp" id="sec-rsvp">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/CornerIcon.svg" class="corner-orn tl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn tr" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn bl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/CornerIcon.svg" class="corner-orn br" fetchpriority="high" decoding="async" alt="">
+      </div>
+
+      <p class="eyebrow reveal">Join The Celebration</p>
+      <h2 class="sec-heading reveal">Celebrate With Us</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <span class="lotus-icon"></span>
+        <span class="line"></span>
+      </div>
+      <p class="rsvp-sub reveal">Kindly confirm your presence via WhatsApp</p>
+
+      <form id="rsvp-form" class="rsvp-form reveal" novalidate>
+        <div class="f-card">
+          <label class="f-label">Guest Details</label>
+          <div class="f-field f-field-icon">
+            <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+            <input type="text" id="rsvp-name" class="f-input" placeholder="FULL NAME *" required>
+            <span class="f-tooltip" role="alert">Please enter your full name.</span>
+          </div>
+          <div class="f-field f-field-icon">
+            <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <input type="tel" id="rsvp-phone" class="f-input" placeholder="PHONE NUMBER *" required>
+            <span class="f-tooltip" role="alert">Please enter a valid phone number.</span>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <label class="f-label">Will you join us?</label>
+          <div class="toggle-row">
+            <label class="toggle-opt">
+              <input type="radio" name="attending" value="Joyfully Accept" checked>
+              <span>JOYFULLY ACCEPT</span>
+            </label>
+            <label class="toggle-opt">
+              <input type="radio" name="attending" value="Regretfully Decline">
+              <span>REGRETFULLY DECLINE</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="f-card" id="party-block">
+          <label class="f-label">Party Size <small>Including yourself</small></label>
+          <select id="rsvp-guests" class="f-input">
+            <option value="1">1 (Just me)</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5+">5+ Guests</option>
+          </select>
+        </div>
+
+        <div class="f-card" id="events-block">
+          <label class="f-label">Events You'll Attend</label>
+          <div class="chk-grid">
+            <label class="chk-opt"><input type="checkbox" name="events" value="Mehndi" checked><span>Mehndi (06 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Haldi" checked><span>Haldi (07 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Sangeet" checked><span>Sangeet (07 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Wedding" checked><span>Wedding (08 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Reception"><span>Reception (10 May)</span></label>
+          </div>
+        </div>
+
+        <div class="f-card" id="emotional-block">
+          <label class="f-label center">Who gets emotional first?</label>
+          <div class="guess-row">
+            <label class="guess-opt">
+              <input type="radio" name="emotional" value="Sourabh">
+              <div class="guess-circle">S</div>
+              <span>SOURABH</span>
+            </label>
+            <label class="guess-opt">
+              <input type="radio" name="emotional" value="Tejaswini">
+              <div class="guess-circle">T</div>
+              <span>TEJASWINI</span>
+            </label>
+            <label class="guess-opt">
+              <input type="radio" name="emotional" value="Both">
+              <div class="guess-circle">B</div>
+              <span>BOTH</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="f-card" id="mood-block">
+          <label class="f-label">Your Wedding Mood <small>I'm coming for...</small></label>
+          <div class="pill-grid">
+            <label class="pill-opt"><input type="radio" name="mood" value="The Food"><span>THE FOOD 🥘</span></label>
+            <label class="pill-opt"><input type="radio" name="mood" value="Dance Floor"><span>DANCE FLOOR 💃</span></label>
+            <label class="pill-opt"><input type="radio" name="mood" value="The Love"><span>THE LOVE ❤️</span></label>
+            <label class="pill-opt"><input type="radio" name="mood" value="All of it"><span>ALL OF IT ✨</span></label>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <label class="f-label">Leave Us a Note &amp; Advice</label>
+          <textarea id="rsvp-note" class="f-input" rows="2" placeholder="Share a wish or memory..."></textarea>
+          <textarea id="rsvp-advice" class="f-input" rows="2" placeholder="One piece of advice for married life..."></textarea>
+        </div>
+
+        <button type="submit" class="gold-btn submit-full">
+          <svg class="btn-wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/>
+          </svg>
+          <span>SEND RSVP VIA WHATSAPP</span>
+        </button>
+      </form>
+
+      <footer class="inv-footer">
+        <p>Sourabh &amp; Tejaswini &middot; With Love &amp; Gratitude</p>
+        <p class="footer-credit">Designed by <a href="https://invitebox.in/" target="_blank" rel="noopener noreferrer">Invite&nbsp;Box</a></p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Lightweight Burgundy & Gold Gallery Lightbox -->
+  <div id="gallery-lightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Photo Gallery Viewer" hidden>
+    <div class="lb-topbar">
+      <span class="lb-counter" id="lb-counter"></span>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lb-zoom" aria-label="Toggle zoom">+</button>
+        <button type="button" class="lb-btn" id="lb-close" aria-label="Close gallery">&times;</button>
+      </div>
+    </div>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lb-stage" id="lb-stage">
+      <div class="lb-media-wrap" id="lb-media-wrap">
+        <img id="lb-img" src="" alt="" draggable="false">
+      </div>
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="../../common/opening.js"></script>
+  <script src="script.js"></script>
+<script src="../../common/interactions.js"></script>
+</body>
+</html>

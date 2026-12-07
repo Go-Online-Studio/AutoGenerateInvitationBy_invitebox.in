@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Sourabh &amp; Tejaswini — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="style.css">
+  <link rel="preload" as="image" href="media/BG_Indigo.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="media/TopBorder.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="media/PhotoFrame.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="media/flowerCorner.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="../../common/coupleImages8.webp" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Minimal First-Section Asset Loader (Max 3s) -->
+  <div id="page-loader" class="page-loader" role="status" aria-label="Loading invitation">
+    <div class="loader-ring"><span>S &amp; T</span></div>
+  </div>
+
+  <!-- Shared SVG ClipPath for PhotoFrame.webp Inner Scalloped Arch (800x800) -->
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <clipPath id="arch-inner-clip">
+        <path d="M 400,80 L 406,85 L 409,89 L 413,93 L 419,97 L 427,101 L 445,105 L 480,109 L 497,113 L 510,117 L 521,121 L 530,125 L 538,129 L 540,130 L 555,138 L 569,146 L 581,154 L 591,162 L 600,170 L 609,178 L 616,186 L 623,194 L 629,202 L 635,210 L 640,218 L 644,226 L 648,234 L 651,242 L 653,250 L 655,258 L 656,266 L 664,274 L 671,282 L 676,290 L 680,298 L 683,306 L 684,314 L 686,322 L 686,330 L 687,338 L 688,360 L 689,480 L 689,600 L 689,640 L 688,644 L 666,648 L 663,652 L 653,656 L 650,660 L 649,664 L 649,668 L 642,672 L 639,676 L 639,680 L 637,684 L 635,688 L 638,692 L 642,696 L 639,700 L 640,704 L 647,708 L 647,712 L 650,716 L 659,720 L 662,724 L 661,728 L 658,732 L 654,736 L 650,740 L 644,744 L 632,748 L 162,748 L 149,744 L 142,740 L 137,736 L 134,732 L 131,728 L 134,724 L 146,720 L 148,716 L 148,712 L 157,708 L 157,704 L 157,700 L 156,696 L 160,692 L 162,688 L 160,684 L 161,680 L 160,676 L 156,672 L 150,668 L 152,664 L 151,660 L 147,656 L 128,652 L 127,648 L 111,644 L 111,640 L 111,600 L 111,480 L 111,360 L 112,338 L 113,330 L 113,322 L 114,314 L 117,306 L 120,298 L 123,290 L 128,282 L 136,274 L 143,266 L 144,258 L 146,250 L 148,242 L 151,234 L 155,226 L 159,218 L 164,210 L 170,202 L 176,194 L 184,186 L 191,178 L 199,170 L 209,162 L 219,154 L 231,146 L 245,138 L 260,130 L 262,129 L 271,125 L 280,121 L 292,117 L 305,113 L 324,109 L 359,105 L 375,101 L 383,97 L 389,93 L 393,89 L 396,85 Z"/>
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- Landscape Orientation Lock Warning -->
+  <div id="landscape-warning" role="alert">
+    <svg viewBox="0 0 24 24" width="56" height="56" fill="currentColor">
+      <path d="M16 1H8C6.34 1 5 2.34 5 4v16c0 1.66 1.34 3 3 3h8c1.66 0 3-1.34 3-3V4c0-1.66-1.34-3-3-3zm1 18H7V5h10v14z"/>
+    </svg>
+    <h2>Please Rotate Your Device</h2>
+    <p>This invitation is crafted exclusively for portrait viewing.</p>
+  </div>
+
+  <!-- Single Global Petals / Marigold Dust Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Music Floating Action Button (Hidden until intro completes) -->
+  <button id="music-fab" aria-label="Toggle Background Music">
+    <svg id="icon-sound-on" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+    </svg>
+    <svg id="icon-sound-off" viewBox="0 0 24 24" fill="currentColor" style="display:none;">
+      <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+    </svg>
+  </button>
+
+  <audio id="bg-audio" loop preload="metadata">
+    <source src="../../common/alex-morgan-wedding-instrumental.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 9:16 Mobile Container -->
+  <main id="app">
+
+    <!-- INTRO OVERLAY: Switchable Opening Style (door | envelope | ribbon) -->
+    <div id="intro-overlay" data-opening="ribbon" role="button" tabindex="0" aria-label="Tap anywhere to open wedding invitation">
+
+      <!-- OPENING STYLE: DOOR -->
+      <div class="opening-style" data-opening-id="door">
+        <div class="door-panel left" id="door-left">
+          <div class="door-frame"></div>
+          <div class="door-handle"></div>
+        </div>
+        <div class="door-panel right" id="door-right">
+          <div class="door-frame"></div>
+          <div class="door-handle"></div>
+        </div>
+        <div class="intro-seal" id="intro-seal">
+          <span class="seal-initials">S &amp; T</span>
+          <span class="seal-hint">Tap to Open</span>
+        </div>
+      </div>
+
+      <!-- OPENING STYLE: ENVELOPE -->
+      <div class="opening-style" data-opening-id="envelope">
+        <div class="envelope-stage">
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope-label">
+              <div class="env-back"></div>
+
+              <div class="env-letter">
+                <div class="env-letter-inner">
+                  <div class="env-names">Sourabh<span class="env-amp">&amp;</span>Tejaswini</div>
+                  <div class="env-divider"><span></span><i></i><span></span></div>
+                  <div class="env-date">08 &middot; May &middot; 2026</div>
+                </div>
+              </div>
+
+              <div class="env-flap env-flap-left"></div>
+              <div class="env-flap env-flap-right"></div>
+              <div class="env-flap env-flap-bottom"></div>
+              <div class="env-flap env-flap-top"></div>
+            </div>
+
+            <div class="env-seal-wrap">
+              <span class="env-seal-label">Tap the seal to open</span>
+              <div class="env-seal" id="env-open-btn">
+                <span class="seal-initials">S &amp; T</span>
+              </div>
+            </div>
+          </div>
+
+          <span class="env-monogram">S &amp; T</span>
+          <span class="env-tagline">08 &middot; May &middot; 2026</span>
+        </div>
+      </div>
+
+      <!-- OPENING STYLE: RIBBON & GIFT WRAPPER -->
+      <div class="opening-style" data-opening-id="ribbon">
+        <div class="ribbon-stage" id="ribbon-stage">
+          <div class="gift-wrapper-layer" id="gift-wrapper-layer">
+            <svg class="gift-wrapper-svg" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="giftPaperGrad" cx="50%" cy="45%" r="70%">
+                  <stop offset="0%" stop-color="var(--gift-paper-bg)" />
+                  <stop offset="100%" stop-color="var(--gift-paper-bg-deep)" />
+                </radialGradient>
+                <pattern id="giftDamaskPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+                  <path d="M30 4 L34 26 L56 30 L34 34 L30 56 L26 34 L4 30 L26 26 Z" fill="none" stroke="var(--gift-paper-pattern)" stroke-width="1" />
+                  <circle cx="30" cy="30" r="3" fill="var(--gift-paper-pattern)" />
+                </pattern>
+              </defs>
+              <rect width="360" height="640" fill="url(#giftPaperGrad)" />
+              <rect width="360" height="640" fill="url(#giftDamaskPattern)" />
+              <rect x="14" y="14" width="332" height="612" fill="none" stroke="var(--gift-paper-border)" stroke-width="1" />
+            </svg>
+            <div class="gift-wrapper-crest">
+              <span class="seal-initials">S &amp; T</span>
+              <span class="gift-wrapper-date">08 &middot; May &middot; 2026</span>
+            </div>
+          </div>
+
+          <svg class="ribbon-svg" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="ribbonSatin" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="var(--ribbon-satin-dark)" />
+                <stop offset="22%" stop-color="var(--ribbon-satin-mid)" />
+                <stop offset="50%" stop-color="var(--ribbon-satin-bright)" />
+                <stop offset="78%" stop-color="var(--ribbon-satin-mid)" />
+                <stop offset="100%" stop-color="var(--ribbon-satin-deep)" />
+              </linearGradient>
+
+              <linearGradient id="ribbonFold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--ribbon-fold-dark)" />
+                <stop offset="50%" stop-color="var(--ribbon-fold-mid)" />
+                <stop offset="100%" stop-color="var(--ribbon-satin-deep)" />
+              </linearGradient>
+
+              <linearGradient id="ribbonGoldTrim" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="var(--ribbon-trim-a)" />
+                <stop offset="50%" stop-color="var(--ribbon-trim-b)" />
+                <stop offset="100%" stop-color="var(--ribbon-trim-c)" />
+              </linearGradient>
+
+              <filter id="ribbonShadow" x="-10%" y="-10%" width="120%" height="130%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="var(--ribbon-shadow)" flood-opacity="0.45" />
+              </filter>
+            </defs>
+
+            <!-- LEFT CONNECTED ASSEMBLY -->
+            <g class="side-left" filter="url(#ribbonShadow)">
+              <rect x="-1500" y="112" width="2001" height="36" fill="url(#ribbonSatin)" />
+              <line x1="-1500" y1="115" x2="500" y2="115" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <line x1="-1500" y1="145" x2="500" y2="145" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <g class="tail-left">
+                <path d="M 488 122 L 432 232 L 456 220 L 474 238 L 502 124 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+              <g class="bow-loop-left">
+                <path d="M 496 122 C 445 78, 392 88, 396 128 C 400 162, 448 164, 496 138 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.8" />
+                <path d="M 494 128 C 455 108, 425 115, 425 130 C 425 142, 455 144, 494 134 Z" fill="url(#ribbonFold)" />
+              </g>
+            </g>
+
+            <!-- RIGHT CONNECTED ASSEMBLY -->
+            <g class="side-right" filter="url(#ribbonShadow)">
+              <rect x="499" y="112" width="2001" height="36" fill="url(#ribbonSatin)" />
+              <line x1="500" y1="115" x2="2500" y2="115" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <line x1="500" y1="145" x2="2500" y2="145" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" />
+              <g class="tail-right">
+                <path d="M 512 122 L 568 232 L 544 220 L 526 238 L 498 124 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+              <g class="bow-loop-right">
+                <path d="M 504 122 C 555 78, 608 88, 604 128 C 600 162, 552 164, 504 138 Z" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.8" />
+                <path d="M 506 128 C 545 108, 575 115, 575 130 C 575 142, 545 144, 506 134 Z" fill="url(#ribbonFold)" />
+              </g>
+            </g>
+
+            <!-- CENTER KNOT -->
+            <g class="center-knot" filter="url(#ribbonShadow)">
+              <rect x="486" y="110" width="28" height="40" rx="8" fill="url(#ribbonSatin)" stroke="url(#ribbonGoldTrim)" stroke-width="1.8" />
+            </g>
+          </svg>
+
+          <span class="ribbon-hint">Tap to Untie Ribbon</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 1: HERO (Ganesha + Scalloped Marigold Arch Portrait + Names — No Date) -->
+    <section class="inv-section sec-odd sec-hero" id="sec-hero">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/TopBorder.webp" class="top-border-img" fetchpriority="high" decoding="async" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner bl" fetchpriority="high" decoding="async" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner br" fetchpriority="high" decoding="async" alt="">
+      </div>
+
+      <div class="hero-stack">
+        <!-- Lord Ganesha Gold Emblem -->
+        <svg class="ganesha-svg" xmlns="http://www.w3.org/2000/svg" aria-label="Lord Ganesha Emblem" viewBox="0 0 375 487.5" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <clipPath id="cf348699c6"><path d="M 145 279 L 366 279 L 366 484.753906 L 145 484.753906 Z M 145 279" clip-rule="nonzero"></path></clipPath>
+            <clipPath id="5654ef6f21"><path d="M 1.691406 249 L 162 249 L 162 422 L 1.691406 422 Z M 1.691406 249" clip-rule="nonzero"></path></clipPath>
+          </defs>
+          <path fill="var(--gold-lt)" d="M 238.546875 228.703125 C 247.621094 227.949219 262.375 223.148438 273.121094 231.949219 C 289.042969 244.988281 280.875 268.796875 260.898438 272.949219 C 254.382812 274.300781 246.464844 273.363281 239.503906 273.449219 C 233.320312 273.523438 225.414062 275 219.640625 275.476562 C 222.296875 279.101562 218.941406 276.089844 223.335938 277.753906 C 240.25 284.164062 251.039062 295.082031 256.601562 313.15625 C 261.945312 330.523438 262.59375 344.375 254.484375 360.085938 L 246.890625 370.402344 C 246.75 370.550781 246.554688 370.769531 246.410156 370.917969 L 245.414062 371.914062 C 222.085938 394.378906 176.335938 392.363281 154.78125 365.214844 C 131.417969 335.789062 134.332031 290.261719 145.613281 256.191406 C 147.507812 250.46875 149.71875 247.003906 150.96875 241.640625 C 132.519531 253.996094 119.09375 292.050781 121.953125 317.417969 C 123.527344 331.359375 123.804688 346.910156 131.859375 360.273438 C 155.550781 399.574219 193.714844 416.238281 237.84375 397.183594 C 249.59375 392.109375 261.417969 383.796875 269.109375 374.710938 C 287.21875 353.316406 288.664062 321.574219 277.355469 296.382812 C 276.097656 293.582031 274.152344 291.304688 273.378906 288.417969 C 279.992188 284.917969 285.652344 279.332031 290.042969 273.234375 C 306.109375 250.910156 296.550781 222.753906 276.945312 218.167969 C 263.074219 214.925781 243.175781 222.386719 238.546875 228.707031 Z" fill-rule="evenodd"></path>
+          <g clip-path="url(#cf348699c6)"><path fill="var(--gold-lt)" d="M 282.335938 288.417969 C 294.382812 294.195312 302.21875 295.898438 314.890625 306.621094 C 336.617188 325.011719 352.019531 361.023438 325.566406 383.398438 C 303.386719 402.15625 264.585938 409.988281 236.5625 409.835938 C 216.617188 409.730469 185.839844 413.644531 169.585938 420.484375 C 155.632812 426.355469 145 432.453125 145 449.640625 C 145 464.746094 157.679688 478.300781 166.894531 484.472656 C 165.53125 479.363281 143.710938 454.738281 159.632812 438.398438 C 169.40625 428.367188 192.433594 426.679688 206.667969 425.71875 C 253.257812 422.578125 333.433594 426.039062 356.988281 378.992188 C 370.527344 351.949219 366.382812 323.4375 348.742188 299.636719 C 340.304688 288.25 322.617188 279.460938 307.214844 279.460938 C 299.042969 279.460938 285.585938 283.980469 282.335938 288.417969 Z" fill-rule="evenodd"></path></g>
+          <g clip-path="url(#5654ef6f21)"><path fill="var(--gold-lt)" d="M 1.691406 317.277344 C 1.691406 338.820312 11.851562 362.644531 23.566406 378.003906 C 29.222656 385.421875 36.707031 392.585938 44.1875 398.183594 C 74.152344 420.601562 115.90625 426.503906 152.777344 417.609375 C 156.398438 416.734375 159.863281 416.613281 161.917969 413.8125 C 156.238281 413.8125 155.035156 414.808594 148.980469 414.808594 C 118.257812 414.808594 99.523438 414.085938 72.53125 397.707031 C 55.285156 387.246094 44.816406 377.5625 34.332031 360.269531 C 26.964844 348.121094 18.867188 317.992188 25.015625 299.800781 C 28.097656 290.6875 33.683594 282.320312 40.488281 277.453125 C 77.167969 251.207031 107.183594 282.339844 107.183594 303.34375 C 107.183594 314.683594 101.164062 320.792969 97.230469 328.222656 C 110.558594 327.113281 123.992188 306.246094 116.285156 283.296875 C 114.253906 277.261719 108.796875 269.121094 104.101562 264.628906 C 80.257812 241.808594 42.523438 245.964844 22.316406 265.253906 C 11.371094 275.699219 1.691406 296.097656 1.691406 317.277344 Z" fill-rule="evenodd"></path></g>
+          <path fill="var(--gold-lt)" d="M 127.085938 194.867188 C 127.085938 215.632812 122.300781 216.1875 122.109375 224.722656 C 129.859375 219.535156 134.054688 203.65625 134.054688 190.886719 C 134.054688 174.1875 119.316406 158.105469 112.839844 146.417969 C 100.554688 124.246094 83.179688 99.855469 101.914062 81.121094 C 117.308594 65.726562 146.988281 69.816406 146.988281 103.308594 C 146.988281 110.277344 143.703125 113.234375 141.019531 117.242188 C 135.996094 113.5625 139.449219 111.269531 129.078125 111.269531 C 118.507812 111.269531 113.882812 132.171875 137.039062 132.171875 C 171.03125 132.171875 165.957031 58.527344 119.125 58.527344 C 102.609375 58.527344 89.875 68.421875 84.261719 79.394531 C 69.585938 108.085938 92.1875 135.089844 108.460938 156.765625 C 115.160156 165.6875 127.085938 180.339844 127.085938 194.867188 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 40.503906 209.796875 C 40.503906 242.796875 66.988281 260.941406 92.191406 238.59375 L 93.246094 237.65625 C 111.351562 220.402344 109.277344 193.871094 102.207031 193.871094 C 93.765625 193.871094 73.960938 216.820312 75.59375 223.667969 C 76.457031 227.285156 77.941406 226.308594 80.710938 224.277344 C 86.605469 219.960938 85.988281 218.089844 92.253906 214.773438 C 92.253906 222.414062 91.652344 222.464844 88.074219 226.515625 C 84.527344 230.527344 80.019531 236.671875 70.605469 236.183594 C 50.4375 235.136719 49.980469 194.71875 65.640625 176.21875 C 68.105469 173.308594 74.070312 169.25 78.828125 168.546875 C 94.667969 166.207031 89.765625 187.917969 89.269531 193.871094 C 94.5 192.476562 101.210938 179.488281 101.210938 170.984375 C 101.210938 160.210938 96.863281 154.066406 82.300781 154.066406 C 56.199219 154.066406 40.503906 183.164062 40.503906 209.796875 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 225.609375 149.089844 C 233.023438 138.972656 249.914062 155.058594 239.542969 155.058594 C 234.367188 155.058594 233.914062 155.449219 229.480469 153.179688 C 224.671875 150.71875 227.484375 152.65625 225.609375 149.089844 Z M 227.601562 139.136719 C 228.457031 135.933594 227.964844 136.476562 230.726562 135.296875 C 236.007812 133.046875 240.128906 134.957031 242.527344 135.15625 C 242.527344 142.820312 243.421875 142.121094 233.570312 142.121094 C 229.886719 142.121094 229.074219 141.152344 227.601562 139.136719 Z M 222.625 138.140625 L 223.621094 144.113281 C 213.679688 146.765625 218.089844 159.039062 241.535156 159.039062 C 241.230469 172.640625 235.007812 199.609375 230.597656 210.800781 C 224.921875 225.214844 208.007812 256.90625 198.148438 271.902344 C 193.886719 278.382812 189.683594 284.765625 186.136719 291.734375 C 174.78125 314.0625 162.082031 348.292969 177.566406 372.289062 C 178.742188 374.109375 177.964844 373 178.835938 374.003906 C 178.835938 367.695312 176.847656 361.921875 176.847656 349.121094 C 176.847656 320.042969 191.992188 298.992188 205.707031 278.464844 C 226.9375 246.683594 248.386719 214.097656 252.328125 174.808594 L 253.035156 164.386719 C 253.84375 157.070312 253.101562 143.59375 252.210938 136.421875 C 251.453125 130.324219 252.433594 122.21875 246.507812 122.21875 C 242.632812 122.21875 243.035156 124.65625 242.5 128.238281 C 241.644531 133.957031 242.652344 131.363281 236.628906 131.238281 C 231.742188 131.136719 222.625 133.691406 222.625 138.140625 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 154.953125 23.695312 C 160.53125 27.429688 158.410156 26.003906 166.332031 21.023438 C 169.371094 19.113281 173.371094 17.417969 170.992188 22.5625 C 168.816406 27.257812 162.949219 28.78125 159.613281 37.328125 C 150.332031 61.125 187.84375 70.316406 202.464844 58.269531 C 217.453125 45.917969 210.359375 23.695312 194.757812 23.695312 C 179.007812 23.695312 179.683594 37.15625 183.816406 41.597656 C 185.871094 43.808594 188.570312 44.054688 190.777344 45.589844 C 188.101562 46.210938 184.0625 48.574219 181.820312 48.574219 C 173.359375 48.574219 166.320312 42.496094 174.6875 31.488281 C 178.320312 26.707031 184.050781 19.191406 181.953125 12.707031 C 177.207031 -1.964844 155.691406 14.8125 154.949219 23.695312 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 263.429688 137.144531 C 277.121094 127.976562 277.375 125.203125 295.273438 125.203125 C 310.230469 125.203125 322.59375 143.375 312.628906 158.484375 C 308.695312 164.449219 309.160156 162.933594 304.46875 167.242188 C 302.890625 168.691406 302.085938 169.738281 300.519531 171.25 C 290.730469 180.703125 267.125 197.027344 258.179688 205.542969 C 255.167969 208.40625 252.695312 211.480469 250.488281 214.773438 C 255.339844 213.476562 277.640625 198.019531 283.753906 194.292969 C 289.738281 190.644531 294.511719 187.738281 299.96875 183.640625 C 305.230469 179.691406 310.828125 176.707031 315.445312 172.246094 C 346.207031 142.550781 326.726562 113.261719 292.289062 113.261719 C 282.390625 113.261719 279.058594 115.605469 272.957031 119.804688 C 267.3125 123.691406 263.429688 128.046875 263.429688 137.144531 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 300.25 238.65625 C 300.25 269.144531 327.570312 283.789062 355.152344 268.679688 C 379.113281 255.554688 369.84375 239.4375 356.195312 251.808594 C 349.597656 257.785156 335.132812 265.566406 326.507812 260.183594 C 312.523438 251.453125 325.152344 228.097656 311.199219 218.753906 C 303.808594 220.472656 300.25 229.625 300.25 238.65625 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 176.847656 115.253906 C 176.847656 128.242188 228.574219 125.242188 249.839844 114.601562 C 272.980469 103.019531 265.429688 92.363281 259.449219 92.363281 C 244.214844 92.363281 244.40625 112.078125 186.804688 111.207031 C 182.25 111.140625 176.847656 110.960938 176.847656 115.253906 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 164.902344 92.363281 C 164.902344 111.253906 252.480469 98.828125 252.480469 76.4375 C 252.480469 72.074219 252.617188 67.738281 243.503906 70.363281 C 237.144531 72.191406 219.507812 89.847656 176.847656 89.378906 C 171.984375 89.328125 164.902344 87.835938 164.902344 92.363281 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 169.878906 68.476562 C 164.796875 68.476562 156.679688 67.613281 152.960938 68.476562 C 152.960938 73.179688 153.417969 76.457031 159.753906 78.605469 C 176.132812 84.148438 241.535156 76.34375 241.535156 52.554688 C 241.535156 48.867188 237.625 48.574219 234.566406 48.574219 C 226.671875 48.574219 211.621094 68.476562 169.878906 68.476562 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 329.109375 236.667969 C 329.109375 259.128906 357.972656 256.121094 357.972656 238.65625 C 357.972656 218.398438 329.109375 220.566406 329.109375 236.667969 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 193.765625 189.890625 C 200.230469 189.890625 199.234375 187.488281 201.726562 190.886719 L 193.765625 190.886719 Z M 191.773438 188.898438 L 192.070312 189.195312 C 192.050781 189.175781 191.675781 188.996094 191.773438 188.898438 Z M 187.792969 185.910156 C 184.339844 183.597656 181.820312 178.878906 181.820312 172.972656 C 184.597656 174.832031 186.054688 176.953125 189.785156 177.949219 C 187.433594 181.460938 187.792969 180.113281 187.792969 185.910156 Z M 204.710938 196.859375 C 206.402344 190.519531 214.496094 179.125 194.785156 168.96875 C 181.738281 162.246094 186.753906 164.015625 177.839844 158.046875 C 180.917969 169.5625 203.292969 169.855469 204.710938 186.90625 C 198.667969 179.953125 200.574219 178.765625 187.792969 171.980469 C 172.949219 164.097656 177.496094 159.183594 171.871094 155.058594 C 173.414062 161.691406 172.820312 163.117188 176.589844 168.253906 C 181.195312 174.523438 176.585938 189.628906 197.503906 194.117188 C 202.519531 195.191406 204.398438 196.746094 204.710938 196.859375 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 147.984375 228.703125 C 149.839844 235.644531 185.859375 267.71875 168.542969 234.023438 C 166.449219 229.953125 164.898438 226.484375 162.914062 222.734375 C 158.378906 223.945312 156.996094 228.503906 147.984375 228.703125 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 212.671875 193.871094 C 219.117188 189.148438 219.5 170.617188 207.425781 160.304688 C 200.457031 154.351562 183.320312 144.300781 174.855469 144.113281 C 177.667969 146.554688 178.816406 146.382812 182.121094 147.792969 C 188.234375 150.40625 197.308594 157.074219 201.980469 161.769531 C 205.878906 165.695312 209.054688 168.660156 211.300781 174.34375 C 214.785156 183.167969 213.425781 184.824219 212.671875 193.871094 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 138.035156 216.761719 L 138.035156 220.742188 C 141.941406 221.070312 141.851562 221.519531 145.996094 227.710938 C 151.332031 225.148438 147.796875 228.214844 161.917969 220.742188 C 161.480469 215.476562 159.953125 218.484375 161.980469 213.820312 C 163.789062 209.648438 164.261719 213.59375 162.914062 207.804688 C 155.648438 209.746094 158.964844 216.761719 138.035156 216.761719 Z" fill-rule="evenodd"></path>
+          <path fill="var(--gold-lt)" d="M 212.671875 193.871094 L 211.675781 193.871094 L 212.507812 195.035156 Z" fill-rule="evenodd"></path>
+        </svg>
+
+        <!-- Scalloped Marigold Arch Couple Portrait Frame -->
+        <div class="arch-photo-wrap hero-arch-frame">
+          <svg class="arch-photo-svg" viewBox="0 0 800 800" preserveAspectRatio="none" role="img" aria-label="Sourabh and Tejaswini">
+            <image href="../../common/coupleImages8.webp" x="108" y="78" width="584" height="674" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+          </svg>
+          <img src="media/PhotoFrame.webp" class="arch-frame-border" fetchpriority="high" decoding="async" alt="" aria-hidden="true">
+        </div>
+
+        <!-- Couple Names Below Arch -->
+        <div class="hero-names-block">
+          <h1 class="couple-name">Sourabh <span class="couple-amp">&amp;</span> Tejaswini</h1>
+          <div class="heading-lotus hero-lotus" aria-hidden="true">
+            <span class="line"></span>
+            <svg class="lotus-svg" viewBox="0 0 512.001 512.001" aria-hidden="true">
+              <g><path d="M256 94.603s-66.796 57.307-66.796 128c0 70.692 66.796 128 66.796 128s66.796-57.307 66.796-128-66.796-128-66.796-128M198.266 330.655c-11.078-15.367-19.959-31.138-26.394-46.875-8.406-20.557-12.669-41.141-12.669-61.178 0-13.077 1.828-26.388 5.426-39.771-44.141-16.722-89.649-13.248-89.649-13.248s-6.709 87.755 43.278 137.742c26.977 26.976 64.948 37.436 94.195 41.353a277 277 0 0 1-14.187-18.023M208.471 378.413c-32.422-4.343-78.071-16.521-111.426-49.876-9.247-9.247-17.367-19.951-24.286-31.959C29.723 315.967 0 350.603 0 350.603s57.308 66.796 128 66.796c37.886 0 71.922-19.184 95.359-36.991zM437.019 169.584s-45.508-3.473-89.649 13.248c3.598 13.383 5.426 26.694 5.426 39.771 0 20.038-4.262 40.621-12.669 61.178-6.435 15.738-15.315 31.509-26.394 46.876a277 277 0 0 1-14.187 18.023c29.247-3.917 67.218-14.377 94.195-41.354 49.987-49.987 43.278-137.742 43.278-137.742M439.241 296.579c-6.919 12.008-15.039 22.712-24.286 31.959-33.355 33.355-79.004 45.533-111.425 49.875l-14.888 1.994c23.436 17.807 57.472 36.991 95.359 36.991 70.693 0 128-66.796 128-66.796s-29.724-34.635-72.76-54.023" fill="currentColor"></path></g>
+            </svg>
+            <span class="line"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll Down Cue (Appears after intro opens) -->
+      <button type="button" class="scroll-cue" id="scroll-cue" aria-label="Scroll to next section">
+        <span>Scroll Down</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 13l5 5 5-5M7 6l5 5 5-5"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- SECTION 2: BLESSINGS & FAMILIES (Even Section — Warm Cream Parchment) -->
+    <section class="inv-section sec-even sec-families" id="sec-families">
+      <div class="sec-frame frame-even" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/cornerIcon.webp" class="filigree-corner tl" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner tr" alt="">
+        <img src="media/TopBorder.webp" class="top-border-img" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner bl" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner br" alt="">
+        <img src="media/bottomBorder.webp" class="bottom-border-img" alt="">
+      </div>
+
+      <p class="blessing-shloka reveal">॥ श्री गणेशाय नमः ॥</p>
+      <p class="blessing-verse reveal">
+        With the grace of the Almighty and the blessings of our beloved elders, we joyfully invite you to witness the sacred union of
+      </p>
+
+      <div class="family-cards">
+        <div class="family-card notched-card reveal">
+          <h2 class="family-person">Sourabh</h2>
+          <p class="family-parents">Son of Mr. Kamlesh M. Mehra &amp; Mrs. Madhu Mehra</p>
+          <p class="family-grand">Grandson of Late Shri Motilalji Mehra &amp; Late Smt. Jayawanti</p>
+        </div>
+
+        <div class="family-ampersand lotus-divider reveal" aria-hidden="true">
+          <span class="line"></span>
+          <svg class="lotus-svg" viewBox="0 0 512.001 512.001" aria-hidden="true">
+            <g><path d="M256 94.603s-66.796 57.307-66.796 128c0 70.692 66.796 128 66.796 128s66.796-57.307 66.796-128-66.796-128-66.796-128M198.266 330.655c-11.078-15.367-19.959-31.138-26.394-46.875-8.406-20.557-12.669-41.141-12.669-61.178 0-13.077 1.828-26.388 5.426-39.771-44.141-16.722-89.649-13.248-89.649-13.248s-6.709 87.755 43.278 137.742c26.977 26.976 64.948 37.436 94.195 41.353a277 277 0 0 1-14.187-18.023M208.471 378.413c-32.422-4.343-78.071-16.521-111.426-49.876-9.247-9.247-17.367-19.951-24.286-31.959C29.723 315.967 0 350.603 0 350.603s57.308 66.796 128 66.796c37.886 0 71.922-19.184 95.359-36.991zM437.019 169.584s-45.508-3.473-89.649 13.248c3.598 13.383 5.426 26.694 5.426 39.771 0 20.038-4.262 40.621-12.669 61.178-6.435 15.738-15.315 31.509-26.394 46.876a277 277 0 0 1-14.187 18.023c29.247-3.917 67.218-14.377 94.195-41.354 49.987-49.987 43.278-137.742 43.278-137.742M439.241 296.579c-6.919 12.008-15.039 22.712-24.286 31.959-33.355 33.355-79.004 45.533-111.425 49.875l-14.888 1.994c23.436 17.807 57.472 36.991 95.359 36.991 70.693 0 128-66.796 128-66.796s-29.724-34.635-72.76-54.023" fill="currentColor"></path></g>
+          </svg>
+          <span class="line"></span>
+        </div>
+
+        <div class="family-card notched-card reveal">
+          <h2 class="family-person">Tejaswini</h2>
+          <p class="family-parents">Daughter of Mr. Kedar M. Ghasari &amp; Mrs. Shail Ghasari</p>
+          <p class="family-grand">Granddaughter of Late Shri Marutrao Ghasari &amp; Smt. Chanda</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SAVE OUR DATE & SINGLE-SCRATCH REVEAL (Odd Section — Royal Indigo) -->
+    <section class="inv-section sec-odd sec-date-reveal" id="sec-date">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/TopBorder.webp" class="top-border-img" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner bl" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner br" alt="">
+        <img src="media/bottomBorder.webp" class="bottom-border-img" alt="">
+      </div>
+
+      <p class="eyebrow reveal">A Cordial Invitation</p>
+      <h2 class="sec-heading reveal">Save Our Date</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <svg class="lotus-svg" viewBox="0 0 512.001 512.001" aria-hidden="true">
+          <g><path d="M256 94.603s-66.796 57.307-66.796 128c0 70.692 66.796 128 66.796 128s66.796-57.307 66.796-128-66.796-128-66.796-128M198.266 330.655c-11.078-15.367-19.959-31.138-26.394-46.875-8.406-20.557-12.669-41.141-12.669-61.178 0-13.077 1.828-26.388 5.426-39.771-44.141-16.722-89.649-13.248-89.649-13.248s-6.709 87.755 43.278 137.742c26.977 26.976 64.948 37.436 94.195 41.353a277 277 0 0 1-14.187-18.023M208.471 378.413c-32.422-4.343-78.071-16.521-111.426-49.876-9.247-9.247-17.367-19.951-24.286-31.959C29.723 315.967 0 350.603 0 350.603s57.308 66.796 128 66.796c37.886 0 71.922-19.184 95.359-36.991zM437.019 169.584s-45.508-3.473-89.649 13.248c3.598 13.383 5.426 26.694 5.426 39.771 0 20.038-4.262 40.621-12.669 61.178-6.435 15.738-15.315 31.509-26.394 46.876a277 277 0 0 1-14.187 18.023c29.247-3.917 67.218-14.377 94.195-41.354 49.987-49.987 43.278-137.742 43.278-137.742M439.241 296.579c-6.919 12.008-15.039 22.712-24.286 31.959-33.355 33.355-79.004 45.533-111.425 49.875l-14.888 1.994c23.436 17.807 57.472 36.991 95.359 36.991 70.693 0 128-66.796 128-66.796s-29.724-34.635-72.76-54.023" fill="currentColor"></path></g>
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <p class="custom-msg reveal">
+        We are getting married! Mark your calendar and be a part of our wedding celebrations. Swipe across the marigold gold foil below to unveil our auspicious date.
+      </p>
+
+      <div class="scratch-box reveal" id="scratch-box">
+        <div class="scratch-underlying">
+          <span class="reveal-tag">THE AUSPICIOUS DAY</span>
+          <strong class="reveal-date">08 &middot; MAY &middot; 2026</strong>
+          <span class="reveal-day">Friday &middot; Muhurat 11:30 AM</span>
+        </div>
+        <canvas id="scratch-canvas"></canvas>
+      </div>
+      <p class="scratch-instruction reveal">&#10022; Swipe once to reveal &#10022;</p>
+    </section>
+
+    <!-- SECTION 4: WEDDING EVENTS CAROUSEL (Even Section — Warm Cream Parchment) -->
+    <section class="inv-section sec-even sec-events" id="sec-events">
+      <div class="sec-frame frame-even" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/cornerIcon.webp" class="filigree-corner tl" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner tr" alt="">
+        <img src="media/TopBorder.webp" class="top-border-img" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner bl" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner br" alt="">
+        <img src="media/bottomBorder.webp" class="bottom-border-img" alt="">
+      </div>
+
+      <p class="eyebrow reveal">The Celebration Unfolds</p>
+      <h2 class="sec-heading reveal">Wedding Events</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <svg class="lotus-svg" viewBox="0 0 512.001 512.001" aria-hidden="true">
+          <g><path d="M256 94.603s-66.796 57.307-66.796 128c0 70.692 66.796 128 66.796 128s66.796-57.307 66.796-128-66.796-128-66.796-128M198.266 330.655c-11.078-15.367-19.959-31.138-26.394-46.875-8.406-20.557-12.669-41.141-12.669-61.178 0-13.077 1.828-26.388 5.426-39.771-44.141-16.722-89.649-13.248-89.649-13.248s-6.709 87.755 43.278 137.742c26.977 26.976 64.948 37.436 94.195 41.353a277 277 0 0 1-14.187-18.023M208.471 378.413c-32.422-4.343-78.071-16.521-111.426-49.876-9.247-9.247-17.367-19.951-24.286-31.959C29.723 315.967 0 350.603 0 350.603s57.308 66.796 128 66.796c37.886 0 71.922-19.184 95.359-36.991zM437.019 169.584s-45.508-3.473-89.649 13.248c3.598 13.383 5.426 26.694 5.426 39.771 0 20.038-4.262 40.621-12.669 61.178-6.435 15.738-15.315 31.509-26.394 46.876a277 277 0 0 1-14.187 18.023c29.247-3.917 67.218-14.377 94.195-41.354 49.987-49.987 43.278-137.742 43.278-137.742M439.241 296.579c-6.919 12.008-15.039 22.712-24.286 31.959-33.355 33.355-79.004 45.533-111.425 49.875l-14.888 1.994c23.436 17.807 57.472 36.991 95.359 36.991 70.693 0 128-66.796 128-66.796s-29.724-34.635-72.76-54.023" fill="currentColor"></path></g>
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <div class="carousel-viewport" id="events-viewport" role="region" aria-roledescription="carousel" aria-label="Wedding Events">
+        <div class="carousel-track events-carousel" id="events-carousel">
+          <!-- Event 1: Mehndi (Inline SVG from images/Mehndi.svg) -->
+          <article class="event-card notched-card">
+            <div class="event-svg-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 407.56 415.19" fill="currentColor">
+                <g><g><path d="M77.5,43.73c2.39-13.49,17.45-21.62,30.59-18.57,4.73,1.1,6.62,5.77,11.4,5.56-4.2-38.67,44.52-41.75,48.03-3.99,33.54-25.63,47.37,15.83,39.99,43.99,4.32.59,6.13-3.87,9.87-5.09,18.06-5.88,29.59,9.32,30.2,26.02-6.14,62.17,10.91,144.18-7.06,203.1-4.95,16.23-17.02,35.64-17.02,52.98v67h-5.99c1.33-3.12-2.01-7.46-2.01-9v-55l-50,10.02c17.51,11.7,21.49,48.02-5,48.09-28.56.07-14.43-49.31,6.99-19.14-4.92,6.76-4.55-3.31-9.75-4.06-8.9-1.28-10.7,9.97-4.91,15.25,16.46,6.89,27.33-6.7,19.77-22.27-11.32-23.3-47.25-21.21-69.11-23.89-.84,15.92,1.28,32.98-.24,48.76-.56,5.87-1.24,15.21-7.87,10.36-3.17-2.32.84-49.05.08-58.08-3.48-41.5-36.74-56.63-53.68-92.32C25.12,228.34,17.04,186.87,0,151.38c4.89-18.22,25.41-17.7,39.32-9.47,21.77,12.89,22.84,41.03,38.18,58.82V43.73ZM157.22,44.45c9.98-47.24-38.2-49.26-28.75-1.69,3.47,5.88,22.78,4.84,28.75,1.69ZM169.5,45.73v114c0,3.77-10,3.77-10,0V50.73c-8.05-1.36-18.88,10.28-19.98,17.15-2.5,15.65,22.25,27.89,6.98,42.81-5.22-3.96-.1-8.49-1.32-14.48-2.02-9.96-15.89-15.65-10.8-31.59,1.54-4.81,7.34-6.63,7.11-11.89l-13.99-2.01v109c0,.78-2.6,3.02-2.02,4.99-2.18.37-3.8-.03-5.01-1.96-.46-.73-2.97-16.01-2.97-17.03v-79l-12.01,2.01c-1.29,5.65,4.69,8.75,5.68,13.45,3.56,16.75-20.45,28.51-7.69,43.56-6.73,4.34-10.06-5.83-9.56-11.54,1.01-11.73,14.23-18.7,11.2-32.02-2.42-10.62-10.21-13.2-19.62-15.45v112c6.34-2.55,11.77,2.79,15.33,3.38,4.1.67,7.04-3.04,13.29.63,8.78,5.16,4.62,1.06,11.47,2.81,3.61.92,5.97,5.68,9.34,6.74,2.92.91,6.52-.11,9.22.78,3.08,1.01,3.12,5.01,5.43,6.56,3.09,2.07,9.07,1.22,11.48,3.55,1.69,1.63,1.31,6.12,2.83,7.17s5.68.03,8.74,2.21c3.74,2.66,4.94,12.33,13.87,14.17,3.22-18.18,9.32-36.38,31.95-31.94,12.47,2.44,15.8,24.07,5,28.9-16.59,7.4-26.14-17.6-5.97-16.94v5.98c-11.44-2.42-5.71,12.71,3.14,6.14,1.71-1.27,2.97-4.16,4.07-6.09-3.64-22.92-27.48-14.44-30.71,5.43-1.07,6.55,1.67,24.84,3.89,31.22,1.02,2.92,4.98,2.73,6.31,5.76,1.76,4.02,11.04,31.77,11.3,34.62.44,4.87-3.44,12.17,0,18.92-8.61-6.68-25.91-7.8-20.08,7.07l20.09-1.05-2.01,8.01c-4.85-2.82-8.98-1.99-13.87.23l-.12,7.73c6.09-.03,14.54,1.36,18.89-4.1,2.8-3.52,13.98-34.17,15.68-40.32,1.27-4.59,5.44-21.15,5.44-24.56V104.73l-8.01,2.02c12.97,21.54-13.83,31.57-6,51.97l-5,.05c-13.07-20.69,32.6-46.3-8.98-54.03-1.91,9.64-.97,69.95-4.04,71.99-1.7,1.13-7.98-.95-7.98-2.99V39.73c0-5.74-10.23-13.6-16.55-12.69-7.38,1.06-12.54,12.22-13.45,18.69ZM85.79,60.45c7.19,4.71,32.21,7.28,31.29-4.1-3.06-37.65-35.94-27.96-31.29,4.1ZM211.73,98.52c12.16,1.62,28.9,9.09,27.82-8.73-1.73-28.46-34.68-18.18-27.82,8.73ZM25.7,192.59c7.79,1.58,27.59-8.89,27.76-16.8.08-3.57-8.8-19.05-11.89-22.13-7.15-7.14-31.65-14.84-32.02-2.06-.06,2.2,14.37,39.68,16.15,40.98ZM29.64,204.65c3.19,2.4,23.84-8.52,26.9-11.88,4.68-5.13,3.36-11.63-2.04-8.05-8.35,5.53-13.39,14.45-26.99,12.02l2.13,7.91ZM95.51,200.74c-.08-3.38,1.91-19.6-4.98-18-5.47,4.6-5.4,11.4-5.04,18h10.02ZM111.3,186.93c-1.05-.58-7.26-.47-7.68-.08l-2,15.75,8.92.24c1.33-2.32,2.87-14.75.77-15.91ZM127.49,190.72l-7.77.24-4.23,15.75c12.05,5.58,12.5-7.01,12-15.99ZM65.41,196.81c-2.94-2.05-20.88,9.88-23.72,13.25.12,6.72,2.25,12.27,8.92,6.71l-1.13-6.03c15.01-.27,5.83,17.72-8,10.99-5.41-2.64-4.04-13.72-9.96-10.03,9.02,18.85,13.09,42.46,23.59,60.41,6.28,10.74,22.44,29.43,31.36,38.64,2.8,2.89,5.97,7.33,10.12,8.01,13.82,2.26,32.72-13.99,34.76-27.15,5.73-36.94-39.99-39.8-40.9-15.91-.73,19.21,25.04,18.19,21.1,2.42l-6.03-4.38c3.47-6.71,11.39,1.16,12.05,6.12,2.48,18.61-28.97,21.18-31.98,1.75-3.97-25.65,26.04-36.09,42.96-18.94,23.36,23.67-1.6,61.06-31.06,62.09,5,16.04,29.38,10.76,42.74,12.23,6.39.71,14.71,4.94,18.59,5.29,5.23.48,30.13-12.32,38.66-11.57-10.03-17.05-8.31-35.73-15.02-53.95-14.52-39.45-54.47-70.15-96.99-70.01l-.08,6.74c.53,2.21,21.92,6,26.64,7.7,36.71,13.19,68.24,51.32,64.46,91.54-5.82-10.26-6.09-22.33-10.65-33.35-15.03-36.25-50.38-56.25-88.35-59.65l-12.1-22.92ZM139.41,214.68c1.65-7.46,9.57-18.74-3.81-17.87l-6.1,15.9,9.91,1.97ZM143.54,220.67c9.97,7.47,18.95-12.56,10.94-15.92-5.99-2.51-12.47,13.89-10.94,15.92ZM166.54,214.75l-10.24,11.88,4.48,5.96c5.09.93,17.14-16.9,5.77-17.84ZM176.78,226.9c-3.71.61-13.88,14.06-6.25,17.83l12.81-11.27c.44-2.6-3.95-6.99-6.56-6.56ZM191.12,250.4c2.83-15.68-11.9-8.58-15.47,1.06l4.83,4.82,10.64-5.88ZM199.49,256.74c-1.74-1.75-18.36.82-15.98,8.96s22.4-2.51,15.98-8.96ZM189.7,274.91l2.71,9.33c5.51-1.77,11.95-.83,14.98-6.74l-5.16-6.37-12.53,3.77ZM211.51,296.72c.55-3.98-.74-6.88-4.04-9.06l-13.94,1.1-.03,9.98,18.01-2.02ZM217.49,334.74c-2.22-2.12-34.59,5.22-40,6.98-4.43,1.44-16.03,8.44-16.97,8.38-1.62-.1-4.33-3.63-7.01-4.37-17.29-4.76-33.85-1.41-50.97-7.03l.94,9.06c2.56.96,5.26,1.54,7.93,2.07,8.36,1.66,42.42,7.3,48.88,6.83,5.12-.38,12.64-4.31,18.82-5.33,12.65-2.1,39.9-.37,38.39-16.59Z"/><path d="M342.93,113.14c10.47-2.32,45.49,12.07,54.44,18.73,15.28,11.38,10.65,26.73,3.77,41.5-47.01,69.36-84.4,151.83-132.07,219.93-2.38,3.4-4.89,11.06-10.54,9.42l-2.66-6.43,64.62-255.57c2.75-10.37,11.32-25.11,22.44-27.58ZM343.51,122.75c-7.57,10.82,50.1,35.55,53.98,22.96,2.2-7.12-22.2-15.72-28.06-17.91-8.28-3.09-16.99-8.41-25.93-5.05ZM399.48,154.73c-19.94,6.16-54.8-5.85-62.97-25.99-8.86,3.84-16.93,51.01-16.99,61.99,4.39-1.35,4.49-6.91,7.12-9.86,3.23-3.63,30.98-16.07,32.85-14.15-1.06,15.1,15.43,26.81,4.01,41.99l7.68-.32,28.3-53.66ZM333.52,218.73c25.09-7.52,34.68-19.51,18.99-43.93-27.22,9.52-29.08,17.61-18.99,43.93ZM327.51,230.72c1.53-12.63-5.81-23.3-11-33.98-12.59,17.49,4.61,35.05,5.01,53.99,13.87-15.09,38.99-12.89,43.96-35.99-7.1,2.88-14.93,3.92-21.97,7.01-2.88,1.26-14.68,10.58-16,8.98ZM313.51,264.72l-.17-22.83-5.81-15.15-22.84,100.21c4.69.4,10.12,5.86,13.79,1.84l49-83.1c2.41-8.27-17,5.5-18.92,7.09-5.67,4.66-7.41,13.02-15.04,11.95ZM271.52,370.73l19.18-29.88c3.87-5.4-10.48-8.86-11.19-8.12l-7.99,38Z"/><path d="M99.49,86.72h-5.98c-.75-10,6.73-10,5.98,0Z"/><path d="M149.49,114.74c2.64,2.63-3.49,11.86-5.97,4.97-2.12-5.9,4.46-6.47,5.97-4.97Z"/><path d="M217.51,120.72v-5.98c10-.75,10,6.73,0,5.98Z"/><path d="M151.49,64.74c3.17,3.17-2.81,9.15-5.98,5.98s2.81-9.15,5.98-5.98Z"/><path d="M227.49,168.72h-5.98c.03-7.33,5.95-7.33,5.98,0Z"/><path d="M105.49,130.74v5.98c-7.33-.03-7.33-5.95,0-5.98Z"/></g></g>
+              </svg>
+            </div>
+            <h3 class="event-name">Mehndi</h3>
+            <span class="event-date">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              06 MAY 2026 &middot; 4:00 PM
+            </span>
+            <p class="event-venue">
+              <svg class="meta-icon pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+              The Courtyard Lawns, Belagavi
+            </p>
+            <img src="media/flowerCenter.webp" class="event-card-emblem" alt="" aria-hidden="true">
+          </article>
+
+          <!-- Event 2: Haldi (Inline SVG from images/Haldi.svg) -->
+          <article class="event-card notched-card">
+            <div class="event-svg-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402.31 426.47" fill="currentColor">
+                <g><g><path d="M263.65,345.83l5.42,10.06c35.99,2.51,52.77-59.3,81.56-60.27,27-.91,25.25,23.78,18.57,42.73-1.35,3.84-10.85,19.8-9.53,21.45,19.81-7.18,47.45-5.03,41.93,22.96-3.35,17.01-29.89,16.06-36.76,20.81-1.41.97-1.88,8.23-4.27,12.15-6.49,10.67-21.78,12.64-33.03,9.18-5.5-1.69-8.14-8.2-11.98-10.02-22.19-10.55-36.73,2.12-57.81,6.01-33.25,6.13-38.18-7.87-32.11-39.08-27.51,4.02-55.27,4.88-82.98,1.97-20.45-2.15-73.88-7.1-51.02-37.96-47.55-17.15-77.86-63.16-87.4-111.62-1.96-9.97-6.12-37.72-3.28-46.11,5.34-15.74,40.71-12.95,52.55-19.44,3.96-2.17,11.91-14.27,17.09-18.91,17.02-15.28,21.89-11.96,41.57-16.43,25.74-5.85,33.88-38.15,71.58-32.62,14.4,2.11,34.39,18.76,38.84,18.96,7.82.35,28.51-11.54,35.08-16.84,34.25-27.59,68.08-74.55,102.97-99.02,14.78-10.36,29.47,2.08,21.82,17.8-26.63,37.95-63.52,72.64-89.63,110.38-3.64,5.26-7.54,10.59-9.19,16.92l.93,2.88c7.62,2.83,13.23,13.72,19.24,16.87,9.74,5.09,43.99,6.39,48.82,17.18s-2.88,50.57-6.44,63.49c-11.61,42.13-40.44,81.5-82.52,96.51ZM368.97,8.09l-74.44,69.73c-2.62,5.09,13.06,15.34,16.12,19.95l62.73-77.21c3.71-4.53,3.44-14.63-4.41-12.46ZM303.63,107.8c6.1-5.57-15.49-21.92-16.98-21.96-.97-.02-4.71,4.18-2.04,5.99l19.02,15.97ZM276.92,95.95l-15.28,16.79,21,19.02,12.69-18.68-18.42-17.14ZM235,184.47c-11.67-11.88-22.2-16.25-31.4-33.62-9.95-18.79-6.32-15.9,10.01-26.05-16.96-15.12-35.75-21.83-57.32-11.36-11.41,5.54-20.87,19.79-31.21,24.79-8.17,3.96-16.3,2.28-23.95,4.05-21.92,5.09-30.95,21.58-46.48,35.52-1.26,1.13-25.75,16.12-20.99,19.99,15.71,1.05,31.34,4.61,47.01,5.99,53.59,4.74,114.24,5.47,167.96,1.99,24.37-1.57,49.06-4.62,73.01-8.97-4.18-9.94-13.88-12.88-20.94-19.06-4.04-3.53-15.19-16.71-18.07-17.94-3.23-1.38-2.7,1.14-3.39,2.51-3,5.93-5.08,14.09-7.62,20.43l9.06,5.04c3.06,6.66-14.2,1.91-17.91,1.91-4.77,0-22.73,2.37-23.86,1.98-3.36-1.17-2.45-5.76-3.89-7.22ZM263.38,181.53l14.17-40.83c-.22-4.09-21.57-24.64-25.98-23.98l-45.82,22.05,4.87,6.82c4.05-1.84,24.6-14.24,27.03-11.78,1.61,1.64.42,4.69-2.5,6.52-5.32,3.34-13.24,5.77-18.94,9.03-1.47.84-3.68-.44-2.36,3.21,1.01,2.78,9.37,13.63,12.53,13.07l17.27-13.84c2.07,6.01-13.99,17.48-13.95,18.99l14.85,9.12,14.12-24.08c4.46,3.09,1.9,3.53.99,6.92-1.84,6.79-7,12.14-7.98,19.03l11.72-.26ZM33.65,181.82c-3.61-1.28-26.38,5.26-21.99,9.97l13.88,4,8.11-13.96ZM343.64,187.83l-21.99-6.01,9.13,14.11c1.41-1.63,16.84-4.05,12.86-8.1ZM345.64,199.81c-23.41,5.08-47.03,9.87-71,11.98-62.25,5.49-131.68,5.33-193.97,0-22.62-1.94-49.58-4.72-70.03-13.97l.21,12.21c34.71,11.54,71.65,12.04,107.79,13.8,61.96,3.02,146.96,5.98,207.04-9,8.74-2.18,22.36-3.13,19.97-15.01ZM343.64,217.81c-79.51,20.15-163.67,16.76-244.97,13.97l-89.05-12.95,6.05,24.97,16.92-10c9.33,15.38,26.18,21.64,34.05,37.97l6-7.96c5.86-1.1,28.14-22.35,29.98-22.09,6.15.87,4.71,6.46,7.63,9.5,8.29,8.61,22.39,14.9,29.36,26.59,7.13-15.85,26.71-21.66,37.03-35.96l40.97,35.96c3.55-16.96,27.77-19.15,30.06-36l5.99.99,35.95,27c6.14-16.05,24.22-21.91,33.06-35.98l16.96,11.98,4-27.98ZM61.68,289.81c-.37-23.33-16.04-31.54-31-45.53l-12.91,8.44c6.09,20.11,4.86,11.39,16.4,13.37,21.62,3.7,5.88,28.08,6.31,29.84,3.82,15.7,38.77,19.44,52.5,21.55,59.8,9.18,133.99,9.43,193.04-4.29,15.37-3.57,20.44-4.24,29.51-18.37-17.12-14.23-3.8-34.31,16.08-26.99l3.84-14.7-10.8-9.24c-11.31,12.07-24.5,15.1-30.11,31.82-1.13,3.37.24,15.51-5.86,14.1-5.06-5.54-5.13-11.8-9.98-18.04-6.9-8.89-18.78-11.43-26.05-19.88-13.12,13.74-33.46,21.7-33.01,43.94h-5.97c.34-8.24-3.43-16.15-9.04-21.98-1.58-1.64-23.58-18.44-25.01-19.09-1.71-.78-2.54-1.27-4.57-.73-1.54.41-23.98,17.64-25.42,19.32-4.61,5.35-9.65,24.53-10.99,24.49-5.83-.16-6.01-15.63-10.08-21.92-6.5-10.05-20.51-13.48-25.89-24.09-14.98,11.63-32.41,16.05-35.13,37.91l-5.85.09ZM37.63,287.79c4.75-3.7-1-17.91-9.98-13.98-1.34,1.21,6.09,17,9.98,13.98ZM327.65,273.82l-11.13,1.84,2.13,12.1,9-13.94ZM357.62,345.8c12.25-21.52,12.02-58.21-19.93-34.99,1.8,3.52,12.87,4.95,11.95,9.97-1.25,6.84-14.71-6.04-18.64-2.77l-15.34,18.8c5.3-.69,17.46,13.16,8.99,12.95-.43-.01-4.32-4.32-6.93-5.14-11.27-3.51-27.93,19.94-42.06,19.2,3.27,5.1,9.04,8.96,7.99,15.97-8.32,1.9-4.88-3.72-8.8-8.14-8.1-9.16-19.79,1.01-29.19,2.18,10.45,11.85,9.09,25.42,6.01,39.97l14.16-5.34.83-18.62c5.68,4.15,6.2,11.59,7.02,17.96,9.64-.23,38.5-14.03,37.54-24.68l-5.55-15.31c8.96,1.8,12.33,14.63,9.97,21.98h8.04s0,8.01,0,8.01c8.35-8.63,16.42-8.86,27.97-8.01,1.75-8.63-19.97-12.03-19.95-14.99l19.75-20.28-9.78-18.71,15.96,9.98ZM289.65,319.82c-74.35,15.06-151.65,14.78-226,0,22.67,21.49,60.23,30.31,90.9,32.08,44.35,2.56,101.32-.06,135.09-32.08ZM100.57,350.52c-4.87,3.46-9.68,8.67-3.68,13.03,19.17,13.93,91.26,14.27,115.5,11.99,7.11-.67,45.95-11.82,47.1-16.95l-4.74-8.2c-50.14,14.24-104.07,14.43-154.18.13ZM373.65,393.79l.99-11.95,5.99,9.91c14.13-5.22,20.23-25.77,1.56-27.52-12-1.12-11.6,2.59-15.55,11.52l-3.01-9.97-19.97,6.04c2.99,4.53,9.09,5.22,12.9,10.06,2.9,3.68,4.94,9.18,5.11,13.91l11.99-2.01ZM235.77,377.91c-6.17,4.12-6.15,38.03,4.68,35.81,12.57-2.57,6.22-43.09-4.68-35.81ZM355.14,400.33c-12.37-8.95-25.26-2.51-30.98,10.5,9.04,15.3,37.06,7.17,30.98-10.5ZM317.64,397.82c-6.43-.72-13.09,1.93-15.99,7.96l13.98,4.03,2.01-11.99Z"/><path d="M147.66,143.79c-1.8-1.57,9.89-12.65,11.25-13.65,3.2-2.35,4.19-2.85,6.7.67-4.74.91-13.55,16.83-17.95,12.99Z"/><path d="M105.63,159.81c1.19,5.68-10.61,6.35-13.99,7.97,2.21-5.29,8.75-7.32,13.99-7.97Z"/><path d="M121.65,157.82c-1.54,5.07-7.61,4.07-11.99,3.97v-3.98s11.99,0,11.99,0Z"/><path d="M157.64,173.81c-.03,7.33-5.95,7.33-5.98,0h5.98Z"/><rect x="195.66" y="181.81" width="5.98" height="3.98"/><rect x="77.66" y="179.81" width="5.98" height="3.98"/><path d="M189.01,305.17c-14.02,15.32-41.89-7.56-23.44-24.45,16.62-15.22,37.41,9.19,23.44,24.45ZM175.11,282.14c-17.82,2.62-3.06,31.8,9.45,17.57,6.72-7.65-.21-18.93-9.45-17.57Z"/><path d="M242.21,299.25c-11.95-12.01,3.23-33.82,20.57-23.57s-3.77,40.46-20.57,23.57ZM245.95,282.1c-6.09,9.63,8.76,21.49,14.74,11.72,7.11-11.62-10.7-18.11-14.74-11.72Z"/><path d="M90.22,276.41c12.64-10.2,33.44,3.88,23.55,20.54-12,20.22-40.87-6.56-23.55-20.54ZM94.15,282.31c-9.02,8.95,8.53,21.53,14.56,9.5,4.9-9.77-8.08-15.93-14.56-9.5Z"/></g></g>
+              </svg>
+            </div>
+            <h3 class="event-name">Haldi</h3>
+            <span class="event-date">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              07 MAY 2026 &middot; 10:30 AM
+            </span>
+            <p class="event-venue">
+              <svg class="meta-icon pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+              Poolside Pavilion, Belagavi
+            </p>
+            <img src="media/flowerCenter.webp" class="event-card-emblem" alt="" aria-hidden="true">
+          </article>
+
+          <!-- Event 3: Sangeet (Inline SVG from images/Sangeet.svg) -->
+          <article class="event-card notched-card">
+            <div class="event-svg-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 429.59 437.96" fill="currentColor">
+                <g><g><path d="M201.42,52.37c33.37-3.65,90.76,41.23,110.41,66.69,29.07,37.67,22.77,49.36,3.48,89.37-27.41,56.87-68.99,106.32-115.4,148.6-13.74,12.52-50,45.05-67.25,46.85-37.62,3.93-119.91-61.69-124.6-99.04-2.27-18.13,11.94-42.85,20.1-59.55C60.17,179.82,126.75,94.44,189.99,57.1c3.04-1.79,8.08-4.36,11.44-4.73ZM321.41,171.53c11.35-11.4-14.19-46.11-22.49-55.55-18.23-20.73-65.7-55.51-94.07-54.12-4.41.22-8.83.72-11.98,4.12-11.55,19.59,30.15,62.34,44.07,73.97,13.39,11.19,69.34,46.78,84.46,31.59ZM183.88,74.01c-11.67,1.09-3.84,18.91-.76,25.77,15.48,34.46,80.07,86.29,117.99,90,8.68.85,13.93,1.71,16.79-7.76-32.91,2.08-65.93-18.17-90.03-38.99-19.14-16.55-43.4-42.77-43.98-69.02ZM119.91,174l39.07-29.91c4.7-18.75,10.67-12.22,20.92-17.07,11.27-5.33-.07-14.7-3.08-20.94-1.61-3.32-5.91-18.08-7.93-18.04l-48.98,85.96ZM37.91,246l63.98-59,49.98-89c-47.9,40.3-86.86,91.48-113.96,148ZM193.58,128.39h-5.37c-5.8,5.6-1.72,14.21-5.35,19.52-2.97,4.35-7.62,3.09-10.61,7.45-5.78,8.42-20.36,45.58-24.77,57.23-.94,2.49-2.12,4.57-1.57,7.41,12.48-13.68,40.66-24.73,52.08-36.9,4.28-4.56,4.44-10.76,6.34-12.66,3.04-3.03,17.99-1.57,19.39-9.74.75-4.36-29.04-23.97-30.14-32.32ZM169.9,143.99c10.64.93,10.56-8.94,0-7.98v7.98ZM165.88,150.01c-1.65-1.73-16.47,10.2-18.91,12.07-14.16,10.89-27.89,22.85-41.08,34.92l-44,84.98,68.03-50.95,35.96-81.02ZM265.33,197.44c1.43-.89,5.14-7.21,3.69-9.5-2.71-4.29-33.83-15.33-38.14-23.91-10.52,5.81-2.95,17.27-8.1,23.87-2.73,3.5-8.53,2.94-10.49,7.52l-24.41,60.57,58.11-40.87c4.87-3.83,2.76-10.22,7.87-14.12,3.96-3.02,8.84-1.92,11.46-3.55ZM209.9,176.01c-1.45,1.45.75,8.91,4.96,7.98,7.39-1.63-1.1-11.84-4.96-7.98ZM205.88,190.01c-3-.71-4.69.7-7.12,1.86-8.04,3.87-56.45,38.25-61.73,44.27-4.9,5.57-22.84,46.4-27.49,56.51-1.8,3.92-12.99,27.66-11.63,29.35,17.53-11.95,35.75-23.47,52.61-36.37,24.91-19.05,25.84-20.57,38.3-49.7,6.4-14.97,11.35-30.7,17.05-45.93ZM309.89,198.02l-32.01-5.17c-8.22,6.74-2.84,16.24-5.43,22.57-3.3,8.04-10.35,4.79-14.37,9.77l-22.17,46.81,73.98-73.98ZM258.91,206.02c-5.23,1.41-2.84,9.79,3.96,7.96,5.23-1.41,2.84-9.79-3.96-7.96ZM87.87,212c-5.92,5.68-13.03,10.42-19.03,15.95-6.63,6.1-41.42,39.64-43.43,44.56-5.09,12.47,2,27.47,9.48,37.45,9.73-10.95-.34-22.6,18.79-29.17l34.19-68.79ZM145.91,346l70.02-56.96,35.94-69.04-70.83,52.15-35.13,73.85ZM183.91,360c33.47-29.47,65.64-61.11,90.8-98.18,6.07-8.94,13.22-19.79,17.16-29.82l-67.97,61-39.99,66.99ZM78.34,324.45c2.41-2.32,9.24-1.33,11.33-5.68l32.2-70.78-57.39,42.56c-3.09,3.92-2.36,12.29-5.04,14.98-3.97,3.99-16.48-1.06-17.6,11.62-.52,5.93,20.96,28.47,27.34,30.6,2.82,1.35,5.85-6.04,6.16-7.29,1.09-4.44-.1-13.03,3-16.02ZM135.37,347.48l28.5-61.48-63.07,43.91c-3.71,3.24-2.18,8.94-5.76,12.25-4.02,3.72-15.54,1.79-19.1,10.84-.02,3.05,32.8,23.42,36.67,22.68,14.44-6.8,2.72-17.66,14.55-25.47,2.45-1.62,6.58-1.4,8.22-2.73ZM47.9,299.99c10.64.93,10.56-8.94,0-7.98v7.98ZM137.88,392.02c-43.55-7.47-79.94-38.72-106.81-72.2l-15.16-25.81c-1.32,9.95,2.6,17.51,7.14,25.83,15.42,28.24,71.6,73.31,104.37,75.64,2.18.15,10.36-.09,10.46-3.46ZM121.89,379.98c8.39,3.05,28.01,7.35,35.14,2.17,4.45-3.24,21.49-29.74,25.69-36.31,2.32-3.63,20.44-32.38,19.15-33.83l-54.11,42.87c-4.92,3.04-3.55,11.8-6.32,14.68-4.57,4.74-17.24-1.65-19.54,10.43ZM89.88,337.99l-.23-6.75-4.73-3.23-3.02,4.96,5.02,5.01h2.96ZM127.9,364c1.72,2.37,9.88,2.04,7.97-4.98s-11.36.3-7.97,4.98Z"/><path d="M383.91,139.99l20.52-47.44c16.73-9.62,28.93-.38,24.08,19.09-7.19,28.85-27.72,61.46-34.77,91.39l21.29,169.09c-2.25,14.41-22.96,17.1-28.6,4.33l-15.54-112.44-42.66,105.48c1.95,9.91,9.52,17.45,11.17,27.99,1.94,12.38,1.23,43.77-18.03,40.2-17.64-3.27-3.44-34.2-3.51-45.67-14.8,4.7-25.31,2.51-24.02-14.98l67.38-178.29c-2.08-38.57-13.46-79.63-15.32-117.76-.36-7.39-1.88-16.92,3.83-22.13,7.93-7.24,17.22-5.29,23.05,3.24l11.12,77.89ZM353.89,63.99c.22,3.72-1.52,22.18,3,21.97,9-10.51,19.02-22.52-3-21.97ZM369.88,84.01l-13.05,12.04,1.08,13.95c10.55-6.52,13.9-13.42,11.97-25.99ZM403.91,116l17.06-7.95c.03-24.19-16.66-7.48-17.06,7.95ZM361.91,134c7.88-7.98,15.72-13.94,9.95-25.99-11.05,7.19-14.36,12.94-9.95,25.99ZM415.88,120.01c-9.98.5-20.6,7.22-19.98,17.98,13.6.08,17.45-5.39,19.98-17.98ZM369.87,179.99c6.87-17.3,9.92-29.12,6-47.99-16.57,8.43-12.79,26.79-9.45,42.48.41,1.93.71,6,3.44,5.5ZM405.88,144.01c-12.58,2.46-18.71,3.92-19.98,17.98,11.17-1.39,20.76-4.94,19.98-17.98ZM329.9,305.99c.69.7,16.97-3.34,17.57-7.41l50.4-132.58-17.49,6.5-50.48,133.49ZM385.86,298l9.96-17.1-8.93-60.92c-12.45,22.22-9.28,48.72-4.9,72.92.43,2.39,1.1,4.73,3.87,5.1ZM387.86,321.98c5.6-10.73,13.31-13.57,10.01-27.98-3.27,1.85-11.91,11.27-12.84,13.92-.26.75-.09,13.97,2.83,14.06ZM337.43,323.54c.99-1.01,5.34-11.38,3.47-13.53-9.37,4.17-19.53,5.02-19.01,17.97.93.96,14.05-2.93,15.53-4.45ZM389.91,344c7.35-5.93,17.5-16.87,8.97-25.99-6.53,10.32-14.51,11.96-8.97,25.99ZM333.89,334.02c-13.48.12-20.79,4.03-21.99,17.97,12.34-3.54,18.8-4.66,21.99-17.97ZM405.9,355.97l-3-13.96c-4.35,4.54-10.81,9.03-11,15.98l14-2.02ZM323.88,356.01c-1.27-1.28-17.67,5.23-17.98,9.97l13.97,4.03,4.01-14ZM405.39,375.54c9.72-10.44-4.05-17.71-13.51-8.5.29,6.25,8.7,13.67,13.51,8.5ZM313.61,385.72c7.74-4.88-3.92-17.13-9.79-12.91-8.76,6.3,2.03,17.81,9.79,12.91ZM319.9,430.01c10.75,2.74,13.55-10.82,14.02-19.08.53-9.52-3.07-21.32-9.04-28.92.19,16.45-5.99,31.62-4.98,48Z"/><path d="M139.89,0v55c0,8.62-23.46,12.96-25.59-.43-2.02-12.7,8.64-17.4,19.58-14.57-.28-3.77,1.64-19.51-2.96-19.91l-30.82,10.11c-1.49,12.75,5.04,44.08-13.4,45.81-19.53,1.83-17.9-32.94,5.18-22.01,1.45-8.1-2.74-36.44,1.96-41.05S131.36.31,139.89,0ZM133.88,13.99c-2.28-13.51-25.5,3.49-34.81,3.84l-1.18,6.16,35.99-10ZM131.88,45.99c-13.62-1.77-13.87,11.7,0,10.01v-10.01ZM85.17,58.17c-7.03,1.22-6.75,12.94,3.59,9.72,6.18-1.93.88-10.49-3.59-9.72Z"/><path d="M59.89,132v-32l-33.08,11.92c-3.46,5.18.84,37.59-.96,47.04-5.04,26.44-51.64-13.13-5.95-14.95l.27-37.73c11.4-1.59,33.3-13.39,43.13-13.98,1.72-.1,4.59,1.5,4.59,2.7v50c0,3.01-7.8,10.08-11.43,10.64-20.61,3.16-19.47-29.09,3.43-23.64ZM59.88,140.02c-1.47-2.14-10.85-2.16-11.45,2.93-1.16,9.84,16.29,4.11,11.45-2.93ZM11.01,152.11c-6.18,1.9-2.27,10.25,5.75,7.77,6.17-1.9,2.27-10.24-5.75-7.77Z"/><path d="M311.89,16v41c0,1.14-4.51,6.86-6.04,7.95-20.88,14.92-35.54-26.43.03-20.96.77-2.17-1.99-4.38-1.99-4.99V7c0-1.78,3.93-3.44,6.66-2.7,6.75,1.84,25.48,25.64,14.34,33.65-5.02-7.65-2.73-17.56-13-21.96ZM303.68,59.79c6.15-9.65-12.28-13.73-13.66-4.55-.98,6.53,11.38,8.11,13.66,4.55Z"/><path d="M259.89,320c3.73-.68,4.35.11,6.87,2.13,2.68,2.15,13.37,12.92,14.24,15.76,1.42,4.64.95,9.39.89,14.12h-5.98c1.12-7.99-.63-16.76-10.01-18.01v41c0,7.72-20.6,15.48-25.12,1.09-4.28-13.65,7.44-17.95,19.12-16.09v-40ZM257.4,375.57c4.68-4.57-1.39-11.01-6.46-9.56-7.86,2.26-1.22,17.07,6.46,9.56Z"/><path d="M285.6,139.71c-.68,1.07-6.67,2.3-8.53,2.18-13.21-.85-56.08-32.31-46.32-46.02,9.84-13.83,65.72,26.67,54.85,43.84Z"/></g></g>
+              </svg>
+            </div>
+            <h3 class="event-name">Sangeet</h3>
+            <span class="event-date">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              07 MAY 2026 &middot; 8:00 PM
+            </span>
+            <p class="event-venue">
+              <svg class="meta-icon pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+              Woodrow Banquets, Belagavi
+            </p>
+            <img src="media/flowerCenter.webp" class="event-card-emblem" alt="" aria-hidden="true">
+          </article>
+
+          <!-- Event 4: Wedding (Inline SVG from images/Wedding.svg) -->
+          <article class="event-card notched-card">
+            <div class="event-svg-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 439.32 400.54" fill="currentColor">
+                <g><g><path d="M97.47,147.35c2.14,7.47,11.96.67,13.57-6.42,3.18-14.09-4.12-28.34-5.32-41.82-1.78-20.03,5.49-45.8,17.75-61.76,5-6.51,38.66-40.1,45.99-32.99.07,8.95-5.25,15.92-5.97,25.01-3.15,40.1,41.1,58.86,46,96.97,10.19-10.34,19.18-25.85,35.97-23.98.54,5.48-3.21,9.95-3.82,15.14-3.51,29.69,19.56,48.63,21.91,75.76,1.87,21.55-5.18,40.18-18.08,57.07,1.22.96,15.12-5.28,19.35-5.35,26.65-.46,44.4,47.66,14.67,62.39-2.26,1.12-32.53,9.73-30.01,12.96,28.89,9.67,73.66,17.65,56.04,59.07-9.41,22.11-26.56,23.4-47.07,16.98-34.44-10.77-68.8-29.93-103.97-39.76l-114.48,43.25c-28.02,6.06-49.81-30.11-35.45-53.43,9.25-15.02,40.92-20.42,56.91-26.1l-40.07-18.89c-12.48-11.84-6.06-42.47,8.68-51.5,13.89-8.51,21.52-5.18,35.41.39-17.3-18.85-22.28-41.8-20.07-67.05,2.36-27.01,26.01-49.89,25.65-75.94-.06-4.07-5.09-19.44-3.57-20.98,11.48-1.72,29.99,19.59,29.99,28.99,0,7.26-1.48,26.84,0,32ZM203.5,160.34c-.35-17.07-.62-33.43-7.64-49.38-10.31-23.42-37.94-41.32-40.35-67.63-.78-8.53,1.19-16.63.98-24.97-25.42,15.34-44.55,46.78-43.08,77.06.76,15.6,18.48,61.31-10.96,63.06-27.86,1.65-1.2-45.94-22.95-56.13.04,41.05-35.55,65.65-25.46,108.44,5.05,21.44,23.06,43.05,43.42,51.56-.65-4.95-4.3-7.8-6.07-12.91-6.47-18.61-4.5-40.23,9.09-55.05,9.06,9.6,8.78,29.32,27.09,23.04,6.18-4.13-.04-27.09.12-33.85.56-22.57,17.1-49.51,38.75-57.23,5.59,3.84.94,9.4.95,14.92.04,33.57,26.89,43.74,24.09,75.06,11.1,1.25,13.08-27.07,17.03-27.97,3.27-.54,4,2.48,5.37,4.59,13.2,20.34,13.9,49.5-2.39,68.41-.32,1.49,2.06,1.35,2.96.97,11.28-4.77,27.29-20.02,33.08-30.93,25.61-48.26-18.67-70.38-14.07-117.05-16.09,10.34-20.8,27-23.8,44.83l-6.16,1.17ZM183.47,232.35v-31c0-3.37-16.24-26.56-18.97-33.03-3.91-9.27-5.26-18.01-6.02-27.96-12.67,10.63-22.82,25.92-23.07,43.1-.16,11.1,8.84,37.67-7.34,42.47-14.09,4.19-20.63-4.21-28.57-13.57-10.57,30.96,4.3,50.76,32.01,62.96,3.31,1.46,22.72,8.59,24.62,8.53,3.55-.11,25.65-9.46,29.96-11.89,21.86-12.31,37.71-39.46,24.39-63.57-6.28,10.74-14.05,20.94-27,23.96ZM59.49,384.35l218.68-86.3c19.29-11.04,4.06-47.27-16.25-44.32l-220.45,80.64,12.6,9.6,65.39-23.61c.78,3.97-1.86,4.77-4.59,6.39-9.03,5.34-53.35,18.48-56.54,23.59,3.04,12.25,4.07,21.44,1.17,34.01ZM141.47,290.33c-.23-2.83-2.93-3.15-4.92-4.06-12.6-5.76-75.96-30.68-86.27-31.78-4.34-.46-11.01-1.45-12.8,3.83,10.85,4.62,27.65,7.86,37.39,13.63,2.73,1.62,5.37,2.42,4.59,6.39-4.95,4.26-40.19-16.01-47.05-15.95-9.53.08-12.03,25.53-6.05,32.06,2,2.18,45.42,19.75,48.1,19.75,2.05,0,22.59-7.81,20.99-9.83-12.82-4.65-27.84-9.15-39.98-15.13-2.85-1.41-5.02.46-4.01-4.88,14.93-2.02,42.7,18.06,55.03,17.78,8.39-.19,24.82-12.33,34.95-11.82ZM267.47,334.37c-9.56-.35-24.05-10.55-32.88-9.97-10.75.7-30.93,14.71-43.12,15.97-2.63,3.35,37.2,16.46,40.81,17.8,3.86,7.91-.17,6.64-6.44,4.81-13.69-3.99-28.76-12.25-42.17-17.62l-16.18,6.96,81.97,30.02c-3.16-11.81-2.56-21.46,4.01-31.96l-26.82-9.86-1.17-6.17c2.07-2.4,25.18,10.05,29.01,9.92,1.43-.05,15.99-7.01,12.98-9.9ZM20.88,342.77c-19.6,5.8-13.87,48.26,11.76,49.46,30.21,1.41,24.32-60.13-11.76-49.46ZM274.88,342.78c-22.41,5.16-24.57,50.48,1.42,49.45,30.25-1.2,35.48-57.95-1.42-49.45Z"/><path d="M381.01,10.8c2.7,2.62,2.41,9.86,2.47,13.55,24.55-12.1,42.4,5.48,32,30,8.67-8.84,23.82,15.86,23.83,20.99.02,7.01-5.89,7.32-7.26,9.59-2.71,4.47.46,12.16-10.58,11.45.27,3.47,4.71,2.29,6.93,6.03.51.86,4.91,14.16,4.92,14.95.07,7.07-10.18,12.73-13.63,18.28,1.98,9.31,12.39,17.99,9.42,27.35-1.32,4.15-5.57,4.04-7.1,5.93-3.75,4.65-1.53,10.29-12.55,9.46,4.66,6.02,11.81,16.24,9.19,24.06-.97,2.91-13.27,15.62-17.19,13.93v3.95c13.85-.26,9.59,30.11,3.53,32.7-2.99,1.28-20.62,4.68-21.38,5.49-.8.84.37,5.85-.57,8.38-1.03,2.76-3.91,4.3-5.11,6.94-5.13,11.29,1.68,12.15,4.96,22.1,4.68,14.17,5.16,29.86-13.4,20.43-2,14.49-18.34,16.23-18.05,0l-10.71,3.74c-17.56-10.64,2.74-28.26,4.21-37.06,1.06-6.32-5.97-10.36-7.08-14.09-.92-3.09.18-9.76-.52-10.48-.93-.95-19.29-3.87-21.89-5.09-1.76-.83-4.7-5.03-5.15-6.93-.21-.91-.69-17.67-.54-18.59,1.56-9.54,10.38-4.47,9.69-11.47-19.09-6.68-24.7-21.76-10.01-38-6.53.02-16.07-11.51-18.2-16.99-2.79-7.16,7.74-18.63,10.28-25.99-5.06-4.14-13.41-9.44-14.07-16.24-.23-2.4,3.96-17.63,4.92-18.87,2.23-2.89,7.42-.15,7.06-3.9-8.99.61-8.52-5.52-11.98-11.03-2.75-4.39-6.71-3.84-6.23-12.02.42-7.14,4.12-5.32,6.28-8.45,5.09-7.36,5.38-13.71,17.94-12.54-1.3-6.14-5.18-7.47-3.97-14.85.42-2.56,7.85-15.11,9.97-16.16,7.43-3.67,15.94,3,23.81.8.69-3.83,1.2-7.92,4.09-10.9.74-.76,16.19-10.73,17.19-10.91,9.84-1.71,9.52,3.64,15.05,6.89,2.8,1.65,7.73,1.96,9.41,3.58ZM365.72,16.07c-.49-7.31-3.04-8.56-10.25-7.73v8.03s-12,3.02-12,3.02c-.97,4.02,4.78,3.94,5.57,5.34,1.91,3.43-1.8,10.67,3.47,13.64,6.3-3.16,8.22-6.43,14.26-.25,8.76-1.05,2-8.66,2.52-12.47.28-2.05,8.84-2.68,6.16-9.28l-9.74-.29ZM333.46,30.36c-6.94,1.14-11.19-.76-16.94-4.03l-9.04,14.98c9.3,2.71,8.21,9.86,15.04,12.51l12.94-7.53c.22-7.83-7.02-5.49-2-15.94ZM407.46,28.34l-16.86.2-5.14,17.8,7.71.27,2.33,7.73,17.94-12.99c-4.53-3.47-6.76-7.08-5.97-13.01ZM397.42,60.43c-9.06-1.66-20.26-9.65-19.97-20.07-8.18,7.68-24.1,5.61-33.94,1.99-1.27,9.79-12.96,15.83-21.19,19.89.59,14.59,6.38,33.2-14.84,32.14,3.13,6.82,9.53-.51,14.95,6.04,3.77,4.56,6.52,21.44,3.2,26.6-2.53,3.94-12.1,2.67-12.12,8.31,2.51,5.29,17.82-.53,19.61,12.45.16,1.16-1.62,20.25-1.94,21.27-2.04,6.54-13.09,2.17-11.68,9.31,7.92-.48,16.58-1.29,19.08,7.96.62,2.28-.75,4.66-.36,6.65.51,2.57,3.25,4.03,3.27,8.22.05,9-10.37,8.52-14,15.16l14.08.94c3.73,11,15.05,14.22,9.94,27.07,6.26-3.78,11.52-1.45,17.97,0-5.14-12.85.36-12.53,6.05-19.48s4.13-13.49,17.95-8.53c-7.16-8.65-14.88-4.42-13.82-18.68.22-2.95,2.75-15.26,4.29-16.85l17.53-2.47c.63-7.21-11.46-3.38-13.7-11.42,2.3-9.06-4.22-22.7,5.82-27.46,3.15-1.5,12.76-1.98,13.89-3.14,3.84-3.96-9.62-5.32-12.14-8.82-5.66-7.86.21-37.98,16.13-29.16,1.41-6.22-4.73-2.98-9.11-5.85-8.97-5.88-6.14-22.79-4.92-32.07ZM303.84,65.93c-.96-.55-1.35-3.46-2.28-4.61l-3.06-.96c-3.83,7.09-3.23,10.56-10.99,14.99,1.36,3.09,6.53,2.18,7.56,3.4,2.06,2.44.93,20.03,11.38,3.63l4.88,3.17,4.15-2.25-3.54-8,5.5-5.96c-2.98-5.29-10.19-1.48-13.59-3.42ZM426.01,69.84c-2.01-3.27.29-13.45-8.69-8.32l-1.88,6.83-8.93-4c-7.69,6.69,5.45,10.31-3.06,18.95,5.4,5.51,11.74-2.7,17.02,7.02,4.5-2.93,3.84-5.3,3.84-10.03,15.57-4.56,4.06-6.6,1.7-10.45ZM309.13,127.9c1.62-8.29,8.78-1.68,11.91-8.51l-4.52-13.11-15.91-1.68-5.31,16.62,9.26,7.22,4.57-.53ZM423.48,106.36c-2.56-3.28-9.63,1.37-10.95,1.25-1.99-.17-4.33-4.16-8.02-3.27-4.92,1.18-.77,7.59-1.42,10.53-.51,2.31-4.37,4.13-3.61,7.46,2.35,1.66,8.73-.24,9.56.33.78.54,4.32,9.76,8.42,5.68.49-.49-1.1-7.32,8-9l.06-4.01-4.22-2.15,2.17-6.82ZM325.46,146.36c-4.53-3.33-8.6,2.2-10.71,1.81-1.58-.29-7.36-8.73-11.29-3.81-.53.66,5.02,9.62-5.94,12.99l7.66,3.27.31,9.73c5.33,1.94,7.45-3.95,9.9-4.87,2.8-1.06,7.42,2.88,10.11-2.17-6.6-8.23-.76-8.49-.03-16.94ZM416.12,163.01c1.86-2.05,5.67-2.82,7.31-5.66-1.43-2.34-5.95-3.16-7.08-5.02s2.4-20.92-10.05-3.9l-10.82-2.06c3.46,9.75,3.44,10.26,0,19.98,12.17-3.97,9.72,2.14,12.28,3.69,6.57,3.97,6.67-5.15,8.36-7.01ZM329.97,195.91c-1.6-3.09,1.8-6.38,1.42-8.46-1.24-6.67-11.87,3.74-16.87-3.12l-7.06,14.97c7.11,4.6,9.58,1.09,13.02,11.01l12.98-8.98c1.74-5.69-3.02-4.54-3.48-5.42ZM411.47,202.33l-3.98-17.04-17.07.99-4.94,16.06c6.31.44,9.34.61,11.94,7.08l3.03.94c3.36-4.2,4.55-8.85,11.02-8.02ZM337.88,231.95c-1.45-1.77.56-7.64-3.44-9.58l-6.25,6.17-7.63-2.12-2.85,4.63c6.19,6.03,2.91,7.96-.25,14.26l4.72,2.82c9.88-9.66,5.29,3.87,15.28,2.22l.31-9.73,7.69-3.3c1.26-4.74-6.64-4.23-7.58-5.38ZM401.46,246.34c-.61-6.36-3.94-10.19,1.76-15.31-.69-7.9-7.14-2.59-10.53-3.15s-12.79-15.09-9.21,4.45l-8.02.02c-2.1,7.29,4.92,6.84,7.06,10.07.65.99-1.09,13.61,7.13,6.59,4.44-3.79,1.08-5.76,11.81-2.68ZM365.88,257.93c-1.05-.85-1.76-10.74-7.38-9.57-3.77.78-2.56,9.35-3.13,9.89-1.1,1.05-9.93-1.6-11.89,3.13,3.63,6.95,10.62,6.53,8,16.96,3.73,1.18,4.95-3.3,7.34-3.7,2.75-.47,6.43,5.27,10.65,3.72-3.25-10.63,6.24-9.48,5.99-16.99-1.83-3.99-7.88-2.06-9.57-3.43ZM341.49,312.35c8.93-5.28,13.28-15.72,11.96-26-8.1,5.11-11.77,16.84-11.96,26ZM377.45,312.35c3.73-4.35-7.87-30.69-11.97-25.99.18,9.15,3.88,20.89,11.97,25.99ZM361.44,320.35c.92-3.8,2.01-6.56,1.91-10.68-.04-1.53-1.09-9.62-3.86-9.3-1.5,6.05-5.35,16.26,1.95,19.98Z"/><path d="M205.46,34.36c-.91,21.18,28.93,36,11.01,57.95-4.47-5-.34-10.47-1.87-18.06-.68-3.38-10.74-23.87-13.11-21.9-3.66,6.38,4.98,20.71-6.06,14.67-6.22-10.63,5.72-37.84,10.02-32.67Z"/><path d="M163.47,328.37c-2.22,4.39-8.42,6.33-12.66,8.32-11.46,5.39-40.53,18.09-51.8,20.23-10.58,2.01-8.14-3-.65-6.67,18.69-9.16,44.79-16.85,65.1-21.88Z"/><path d="M271.46,278.36c1.13,5.8-1.71,3.18-4.39,4.5-19.44,9.53-42.74,18.3-63.59,23.48-.77-4.49,2.87-5.42,5.98-7,10.28-5.23,39.46-16.87,50.42-19.57,3.88-.96,7.52-2.02,11.58-1.4Z"/><path d="M212.49,282.41c2.35,2.38,4.06,2.16.93,4.89-4.03,3.5-41.43,17.87-48.36,19.67-2.28.59-7.7,2-7.54-1.61.22-5,47.88-19.04,54.98-22.94Z"/><path d="M275.46,352.36c2,1.98-13.72,19.67-.57,23.63,15.57,4.69,7.9-13.89,18.57-15.63,3.68,15.71-12.64,32.48-26.1,19.09-7.69-7.65-5.21-27.56,8.1-27.09Z"/><path d="M42.87,379.77c-10.99,13.6-32.72-3.32-27.39-19.41,10.79,2.99,6.23,26.4,23.01,14.01,5.47-9-7.36-19.83-5.01-22.01,12.73-1.62,15.33,20.06,9.39,27.41Z"/></g></g>
+              </svg>
+            </div>
+            <h3 class="event-name">Wedding</h3>
+            <span class="event-date">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              08 MAY 2026 &middot; 11:30 AM
+            </span>
+            <p class="event-venue">
+              <svg class="meta-icon pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+              The Grand Taj Palace, Belagavi
+            </p>
+            <img src="media/flowerCenter.webp" class="event-card-emblem" alt="" aria-hidden="true">
+          </article>
+
+          <!-- Event 5: Reception (Inline SVG from images/Reception.svg) -->
+          <article class="event-card notched-card">
+            <div class="event-svg-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 427.87 422.12" fill="currentColor">
+                <g><g><path d="M315.23,198.06h37c2.71,0,10.26,7.39,10.95,11.05,1.28,6.81-1.48,41.44.04,42.96,40.11-5.75,22.06,41.66,26.09,65.91,38.93.33,19.32,49.74,23.79,74.95,19.42,2.52,20.19,25.32-.79,27.23-69.25,6.31-147.92-4.99-218.18,0-20.12-.32-19.98-24.05-.78-27.31,4-25.46-14.34-72.83,23.68-74.97,4.38-24.63-14.19-70.71,26.21-65.8,1.13-10.33-5.32-54.01,10.99-54.01h37c-11.91-8.85-27.74-28.54-12.08-41.08,13.82-11.06,16.69-.28,23.42.75,4.47.68,10.92-10.9,23.7-1.7,16.78,12.08,1.48,33.3-11.04,42.03ZM322.73,162.55c-6.21-6.28-16.4,1-18.52,7.53-29.35-23.61-28.45,12.34-4.89,22.96,11.34,5.12,32.68-21.12,23.41-30.49ZM253.41,208.23c-3.41,21.67,30.56,14.48,27.83.87-1.06-5.26-23.37-3.33-27.83-.87ZM317.23,206.06h-28c-1.51,21.53,29.53,22.19,28,0ZM353.05,208.23c-4.2-2.56-27.36-4.19-27.74.8-1.11,14.52,30.95,20.02,27.74-.8ZM253.23,252.06h102v-25.99c-6.49,1.38-9.45,4.65-16.97,4.11-6.95-.5-15.63-8.28-17.74-7.91-4.31.77-5.88,9.21-20.29,7.88-8.69-.81-11.59-7.39-14.29-7.88-2.1-.38-10.78,7.41-17.74,7.91-7.53.54-10.49-2.73-16.96-4.11l1.99,25.99ZM232.23,260.06l-4.78,5.42c5.2,24.72,39.7,22.95,44.99-1.28l-2.21-4.14h-38ZM325.23,260.06h-44c.09,31,45.11,31.28,44,0ZM374.23,260.06c-11.44-1.85-27.03,1.36-39,0-1.88,19.21,18.82,29.35,34.7,19.7,6.8-4.13,15.17-17.94,4.3-19.7ZM381.23,282.06c-16.78,13.99-39.14,13.26-51-5.96-12.93,21.16-38.56,20.16-54,1.99-14.85,16.98-33.51,17.6-51,3.97v36h156v-36ZM363.25,338.05c5.88-4.87,8.97,11.86,14.97,15.99,21.78,14.98,41.82-23.95,13.82-27.81-46.06-6.35-116.89,1.48-165.9,1.91-8.92.08-25.42-4.89-24.99,10.93.63,23.35,34.27,24.63,35.96-.13l6.09-.88c4.47,24.89,32.66,27.04,36.17.11l5.73-.02c3.51,23.59,33.16,27.07,35.99,1.07,11.91-3.7,7.11,17.4,23.45,18.26,17.54.92,16.83-17.86,18.71-19.42ZM405.23,360.06c-13.32,9.22-26.07,7.8-37.28-3.85-13.89,10.87-29.19,14.99-41.99.05-4.32-.77-13.26,14.55-31.83,7.89-3.45-1.23-11.21-7.74-11.92-7.73-3.67.05-10.27,14.86-30.08,7.73-3.55-1.28-10.74-7.52-11.9-7.52-1.64,0-11.21,9.22-20.07,9.52-8.24.27-11.95-4.14-18.93-6.08v34h204v-34ZM190.23,402.06c-4.64,1.79-3.05,10,0,10h226c3.77,0,3.77-10,0-10h-226Z"/><path d="M84.97,331.81c-3.98,2.56-72.9-16.35-83.29-18.22l-1.68-4.52c2.33-16.84,32.16-7.52,36.87-16.37l15.87-70.04c-33.84-40.1-14.49-97.71,2.45-141.64,2-5.19,7.28-22.72,12.87-22.88l61.78,14.3c2.66.64,2.96,2.23,3.41,4.59,1.63,8.63-1.16,29.95-2.27,39.78-4.68,41.53-16.28,91.31-56.75,111.25-1.08,21.48-13.59,46.84-14.88,67.31-.91,14.48,26.86,14.58,27.65,29.66.07,1.28-1.42,6.38-2.03,6.78ZM124.97,80.33l-55.76-11.37c-3.27,2.04-20.19,52.88-17.96,55.09l71.72-8.27,2.01-35.45ZM121.22,124.06l-73.8,8.18c-4.32,19.76-8.15,47.61.04,66.58,3.79,8.79,14.16,15.39,13.67,23.9l-17.04,75.18-6.39,5.61-24.44,4.52,57.98,12-18.12-12.83-2.04-6.12c4.44-13.6,11.38-74.9,18.23-81.97,2.88-2.97,12.8-5.9,17.99-10.01,21.97-17.39,30.86-58.51,33.94-85.04Z"/><path d="M228.96,120.32l-73.72-8.26c1.74,25.15,12.62,63.79,31.95,81.03,7.17,6.39,21.17,8.99,24.51,15.49,1.56,3.02,8.49,29.99,8.62,33.35.09,2.45-3.07,6.07-4.09,6.09-5.89.11-8.95-30.97-12.84-36.61-1.11-1.6-11.92-5.57-15.98-8.52-38.26-27.76-42.84-96.46-46.29-139.61l66.7-16.92c2.18.54,3.1,2.15,4.3,3.82,5.92,8.29,18.96,48.25,22.12,59.88,6.66,24.57,12.38,49.54,4.45,74.44-2.16,6.79-11.08,17.56-11.5,20.65-1.46,10.77,10.99,27.34,3.06,36.86-5.2-.1-11.19-29.67-11.17-34.98.05-10.13,10.07-18.86,12.81-29.34,4.85-18.58,1.33-38.96-2.91-57.37ZM225.22,112.05l-19.89-57.16-55.89,13.36,4.17,35.42,71.61,8.38Z"/><path d="M371.12,36.19v7.75c-10.01.72-22.24,4.29-27.9,13.11-4.71,7.33-3.17,16.48-9.01,23.01-5.23,1.22-8.13-22.8-15.12-28.84-7.59-6.55-27.37-4.28-22.58-15.13,7.59-.66,18.67-3.12,24.06-8.71S329.43.71,332.26.07c5.62-1.28,6.7,16.09,9.24,20.72,5.67,10.33,18.31,15.15,29.62,15.4ZM335.2,22.06c-5.84-1.54-3.14,3.69-5.88,7.01-3.56,4.32-8.28,8.36-14.08,9.01-1.5,5.62,3.49,3.75,6.67,6.22,4.59,3.55,9.77,7.21,9.35,13.75,5.89.37,5.21-7.36,10.94-12.04,2.65-2.17,5.58-3.65,9.03-3.99,1.54-5.84-3.69-3.14-7.01-5.88-4.32-3.56-8.36-8.28-9.01-14.08Z"/><path d="M163.23,256.08c3.74,4.98-16.03,8.92-19.37,12.59-3.53,3.88-4.6,16.67-7.65,17.37-6.16,1.42-5.92-16.01-9.44-19.52-2.85-2.84-16.62-3.69-17.52-7.5-1.35-5.68,14.02-5.79,17.47-9.48,3.07-3.28,5.99-30.8,12.5-14.46,6.01,15.09,4.98,17.31,24.02,21ZM143.23,260.01l-6.04-9.95-7.82,7.28,6.86,8.72c.77.28,2.88-7.25,6.99-6.04Z"/><path d="M57.23,46.04c-18.45.92-21.44,10.97-26.99,25.97-9.16-12.56-5.16-24.55-25.83-25.77-5.68-9.68,9.99-6.39,15.93-12.09,5.63-5.4,2.8-15.59,9.9-20.06,5.73,8.08,2.55,15.72,12.29,21.67,4.95,3.03,14.84,2.75,14.7,10.28ZM39.22,42.09l-10.97-6.08-7.01,7.04,8.7,6.85,9.28-7.81Z"/><path d="M385.14,70.11c1.65,5.92,2.12,11.88,6.05,16.99,4.69,6.1,19.21,7.25,18.03,11.93-.94,3.76-14.34,4.62-17.48,7.55-2.8,2.6-4.13,11.52-5.61,15.45-4.99,13.21-8.81-10.2-11.97-13.89-4.38-5.11-20.16-5.69-18.92-11.04.67-2.88,14.95-4.54,19.09-8.93s4.51-12.41,4.91-18.11l5.89.06ZM381.27,90.06l-5.96,9,6.93,6.94,6.86-8.67-7.82-7.28Z"/><path d="M139.22.05c-1,5.05,3.37,31.75-4.96,30-5.5-1.16-2.15-24.68-3.02-30h7.98Z"/><path d="M172.54,14.3c2.71-.22,5.25,2.18,4.68,4.72-3.88,2.78-17.31,19.77-20.96,19.02-2.18-.45-3.48-3.31-2.07-6.02s15.37-17.48,18.35-17.72Z"/><path d="M223.22,142.05c-1.34,9.96,4.62,30.33-7.98,34l2-34h5.98Z"/><path d="M117.22,38.05c-3.69,3.69-25.67-18.29-21.98-21.98,6.28-2,25.3,18.66,21.98,21.98Z"/><path d="M56.23,154.1c2.79,0,4.59,24.03,5.23,28.76.45,3.3,3.26,4.21-1.23,7.15-8.77-3.13-9.16-35.92-4-35.92Z"/></g></g>
+              </svg>
+            </div>
+            <h3 class="event-name">Reception</h3>
+            <span class="event-date">
+              <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+              10 MAY 2026 &middot; 7:30 PM
+            </span>
+            <p class="event-venue">
+              <svg class="meta-icon pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+              Woodrow Grand Hall, Belagavi
+            </p>
+            <img src="media/flowerCenter.webp" class="event-card-emblem" alt="" aria-hidden="true">
+          </article>
+        </div>
+      </div>
+      <div class="carousel-dots" id="events-dots" role="tablist" aria-label="Events pagination"></div>
+    </section>
+
+    <!-- SECTION 5: CHERISHED MOMENTS (Odd Section — Royal Indigo + PhotoFrame.webp Arches) -->
+    <section class="inv-section sec-odd sec-gallery" id="sec-gallery">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/TopBorder.webp" class="top-border-img" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner bl" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner br" alt="">
+        <img src="media/bottomBorder.webp" class="bottom-border-img" alt="">
+      </div>
+
+      <p class="eyebrow reveal">A Glimpse of Us</p>
+      <h2 class="sec-heading reveal">Cherished Moments</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <svg class="lotus-svg" viewBox="0 0 512.001 512.001" aria-hidden="true">
+          <g><path d="M256 94.603s-66.796 57.307-66.796 128c0 70.692 66.796 128 66.796 128s66.796-57.307 66.796-128-66.796-128-66.796-128M198.266 330.655c-11.078-15.367-19.959-31.138-26.394-46.875-8.406-20.557-12.669-41.141-12.669-61.178 0-13.077 1.828-26.388 5.426-39.771-44.141-16.722-89.649-13.248-89.649-13.248s-6.709 87.755 43.278 137.742c26.977 26.976 64.948 37.436 94.195 41.353a277 277 0 0 1-14.187-18.023M208.471 378.413c-32.422-4.343-78.071-16.521-111.426-49.876-9.247-9.247-17.367-19.951-24.286-31.959C29.723 315.967 0 350.603 0 350.603s57.308 66.796 128 66.796c37.886 0 71.922-19.184 95.359-36.991zM437.019 169.584s-45.508-3.473-89.649 13.248c3.598 13.383 5.426 26.694 5.426 39.771 0 20.038-4.262 40.621-12.669 61.178-6.435 15.738-15.315 31.509-26.394 46.876a277 277 0 0 1-14.187 18.023c29.247-3.917 67.218-14.377 94.195-41.354 49.987-49.987 43.278-137.742 43.278-137.742M439.241 296.579c-6.919 12.008-15.039 22.712-24.286 31.959-33.355 33.355-79.004 45.533-111.425 49.875l-14.888 1.994c23.436 17.807 57.472 36.991 95.359 36.991 70.693 0 128-66.796 128-66.796s-29.724-34.635-72.76-54.023" fill="currentColor"></path></g>
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <div class="carousel-viewport" id="gallery-viewport" role="region" aria-roledescription="carousel" aria-label="Cherished Moments">
+        <div class="carousel-track gallery-carousel" id="gallery-carousel">
+          <figure class="gallery-slide">
+            <div class="arch-photo-wrap gallery-arch-frame">
+              <svg class="arch-photo-svg" viewBox="0 0 800 800" preserveAspectRatio="none" role="img" aria-label="Moment 1 — Forever Begins Here">
+                <image href="../../common/coupleImages2.webp" x="108" y="78" width="584" height="674" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+              </svg>
+              <img src="media/PhotoFrame.webp" class="arch-frame-border" alt="" aria-hidden="true">
+            </div>
+            <figcaption>Forever Begins Here</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <div class="arch-photo-wrap gallery-arch-frame">
+              <svg class="arch-photo-svg" viewBox="0 0 800 800" preserveAspectRatio="none" role="img" aria-label="Moment 2 — Hand in Hand">
+                <image href="../../common/coupleImages7.webp" x="108" y="78" width="584" height="674" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+              </svg>
+              <img src="media/PhotoFrame.webp" class="arch-frame-border" alt="" aria-hidden="true">
+            </div>
+            <figcaption>Hand in Hand</figcaption>
+          </figure>
+          <figure class="gallery-slide">
+            <div class="arch-photo-wrap gallery-arch-frame">
+              <svg class="arch-photo-svg" viewBox="0 0 800 800" preserveAspectRatio="none" role="img" aria-label="Moment 3 — Written in the Stars">
+                <image href="../../common/coupleImages9.webp" x="108" y="78" width="584" height="674" preserveAspectRatio="xMidYMid slice" clip-path="url(#arch-inner-clip)"/>
+              </svg>
+              <img src="media/PhotoFrame.webp" class="arch-frame-border" alt="" aria-hidden="true">
+            </div>
+            <figcaption>Written in the Stars</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="gallery-tap-hint" id="gallery-tap-hint" aria-hidden="true">&#10022; Tap photo to view &#10022;</p>
+      <div class="carousel-dots" id="gallery-dots" role="tablist" aria-label="Gallery pagination"></div>
+    </section>
+
+    <!-- SECTION 6: MAIN WEDDING VENUE & MAP (Even Section — Warm Cream Parchment) -->
+    <section class="inv-section sec-even sec-venue" id="sec-venue">
+      <div class="sec-frame frame-even" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/cornerIcon.webp" class="filigree-corner tl" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner tr" alt="">
+        <img src="media/TopBorder.webp" class="top-border-img" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner bl" alt="">
+        <img src="media/cornerIcon.webp" class="filigree-corner br" alt="">
+        <img src="media/bottomBorder.webp" class="bottom-border-img" alt="">
+      </div>
+
+      <p class="eyebrow reveal">Where to Find Us</p>
+      <h2 class="sec-heading reveal">The Wedding Venue</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <svg class="lotus-svg" viewBox="0 0 512.001 512.001" aria-hidden="true">
+          <g><path d="M256 94.603s-66.796 57.307-66.796 128c0 70.692 66.796 128 66.796 128s66.796-57.307 66.796-128-66.796-128-66.796-128M198.266 330.655c-11.078-15.367-19.959-31.138-26.394-46.875-8.406-20.557-12.669-41.141-12.669-61.178 0-13.077 1.828-26.388 5.426-39.771-44.141-16.722-89.649-13.248-89.649-13.248s-6.709 87.755 43.278 137.742c26.977 26.976 64.948 37.436 94.195 41.353a277 277 0 0 1-14.187-18.023M208.471 378.413c-32.422-4.343-78.071-16.521-111.426-49.876-9.247-9.247-17.367-19.951-24.286-31.959C29.723 315.967 0 350.603 0 350.603s57.308 66.796 128 66.796c37.886 0 71.922-19.184 95.359-36.991zM437.019 169.584s-45.508-3.473-89.649 13.248c3.598 13.383 5.426 26.694 5.426 39.771 0 20.038-4.262 40.621-12.669 61.178-6.435 15.738-15.315 31.509-26.394 46.876a277 277 0 0 1-14.187 18.023c29.247-3.917 67.218-14.377 94.195-41.354 49.987-49.987 43.278-137.742 43.278-137.742M439.241 296.579c-6.919 12.008-15.039 22.712-24.286 31.959-33.355 33.355-79.004 45.533-111.425 49.875l-14.888 1.994c23.436 17.807 57.472 36.991 95.359 36.991 70.693 0 128-66.796 128-66.796s-29.724-34.635-72.76-54.023" fill="currentColor"></path></g>
+        </svg>
+        <span class="line"></span>
+      </div>
+
+      <div class="venue-card notched-card reveal">
+        <h3 class="venue-title">The Grand Taj Palace</h3>
+        <p class="venue-address">
+          <svg class="meta-icon pin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg>
+          123 Royal Heritage Avenue, Khanapur Road,<br>Belagavi, Karnataka &mdash; 590001
+        </p>
+
+        <div class="map-frame">
+          <iframe
+            title="Wedding Venue Location Map"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3690.7878549391553!2d73.1430041!3d22.3238616!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395fc994e8d65d27%3A0x3d60e9c6c82737f!2sShriii%20events!5e0!3m2!1sen!2sin!4v1776253600297!5m2!1sen!2sin"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+
+        <a href="https://maps.app.goo.gl/q3iLttXVF8wMERGL9" target="_blank" rel="noopener noreferrer" class="gold-btn venue-map-btn">
+          Open in Google Maps
+        </a>
+      </div>
+    </section>
+
+    <!-- SECTION 7: INTERACTIVE WHATSAPP RSVP FORM (Odd Section — Royal Indigo) -->
+    <section class="inv-section sec-odd sec-rsvp" id="sec-rsvp">
+      <div class="sec-frame frame-odd" aria-hidden="true">
+        <div class="sec-frame-inner"></div>
+        <img src="media/TopBorder.webp" class="top-border-img" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner bl" alt="">
+        <img src="media/flowerCorner.webp" class="flower-corner br" alt="">
+        <img src="media/bottomBorder.webp" class="bottom-border-img" alt="">
+      </div>
+
+      <p class="eyebrow reveal" style="margin-top: 10cqw;">Join The Celebration</p>
+      <h2 class="sec-heading reveal">Celebrate With Us</h2>
+      <div class="heading-lotus reveal" aria-hidden="true">
+        <span class="line"></span>
+        <svg class="lotus-svg" viewBox="0 0 512.001 512.001" aria-hidden="true">
+          <g><path d="M256 94.603s-66.796 57.307-66.796 128c0 70.692 66.796 128 66.796 128s66.796-57.307 66.796-128-66.796-128-66.796-128M198.266 330.655c-11.078-15.367-19.959-31.138-26.394-46.875-8.406-20.557-12.669-41.141-12.669-61.178 0-13.077 1.828-26.388 5.426-39.771-44.141-16.722-89.649-13.248-89.649-13.248s-6.709 87.755 43.278 137.742c26.977 26.976 64.948 37.436 94.195 41.353a277 277 0 0 1-14.187-18.023M208.471 378.413c-32.422-4.343-78.071-16.521-111.426-49.876-9.247-9.247-17.367-19.951-24.286-31.959C29.723 315.967 0 350.603 0 350.603s57.308 66.796 128 66.796c37.886 0 71.922-19.184 95.359-36.991zM437.019 169.584s-45.508-3.473-89.649 13.248c3.598 13.383 5.426 26.694 5.426 39.771 0 20.038-4.262 40.621-12.669 61.178-6.435 15.738-15.315 31.509-26.394 46.876a277 277 0 0 1-14.187 18.023c29.247-3.917 67.218-14.377 94.195-41.354 49.987-49.987 43.278-137.742 43.278-137.742M439.241 296.579c-6.919 12.008-15.039 22.712-24.286 31.959-33.355 33.355-79.004 45.533-111.425 49.875l-14.888 1.994c23.436 17.807 57.472 36.991 95.359 36.991 70.693 0 128-66.796 128-66.796s-29.724-34.635-72.76-54.023" fill="currentColor"></path></g>
+        </svg>
+        <span class="line"></span>
+      </div>
+      <p class="rsvp-sub reveal">Kindly confirm your presence via WhatsApp</p>
+
+      <form id="rsvp-form" class="rsvp-form reveal" novalidate>
+        <div class="f-card">
+          <label class="f-label">Guest Details</label>
+          <div class="f-field f-field-icon">
+            <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+            </svg>
+            <input type="text" id="rsvp-name" class="f-input" placeholder="FULL NAME *" required>
+            <span class="f-tooltip" role="alert">Please enter your full name.</span>
+          </div>
+          <div class="f-field f-field-icon">
+            <svg class="f-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/>
+            </svg>
+            <input type="tel" id="rsvp-phone" class="f-input" placeholder="PHONE NUMBER *" required>
+            <span class="f-tooltip" role="alert">Please enter a valid phone number.</span>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <label class="f-label">Will you join us?</label>
+          <div class="toggle-row">
+            <label class="toggle-opt">
+              <input type="radio" name="attending" value="Joyfully Accept" checked>
+              <span>JOYFULLY ACCEPT</span>
+            </label>
+            <label class="toggle-opt">
+              <input type="radio" name="attending" value="Regretfully Decline">
+              <span>REGRETFULLY DECLINE</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="f-card" id="party-block">
+          <label class="f-label">Party Size <small>Including yourself</small></label>
+          <select id="rsvp-guests" class="f-input">
+            <option value="1">1 (Just me)</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5+">5+ Guests</option>
+          </select>
+        </div>
+
+        <div class="f-card" id="events-block">
+          <label class="f-label">Events You'll Attend</label>
+          <div class="chk-grid">
+            <label class="chk-opt"><input type="checkbox" name="events" value="Mehndi" checked><span>Mehndi (06 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Haldi" checked><span>Haldi (07 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Sangeet" checked><span>Sangeet (07 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Wedding" checked><span>Wedding (08 May)</span></label>
+            <label class="chk-opt"><input type="checkbox" name="events" value="Reception"><span>Reception (10 May)</span></label>
+          </div>
+        </div>
+
+        <div class="f-card" id="emotional-block">
+          <label class="f-label center">Who gets emotional first?</label>
+          <div class="guess-row">
+            <label class="guess-opt">
+              <input type="radio" name="emotional" value="Sourabh">
+              <div class="guess-circle">S</div>
+              <span>SOURABH</span>
+            </label>
+            <label class="guess-opt">
+              <input type="radio" name="emotional" value="Tejaswini">
+              <div class="guess-circle">T</div>
+              <span>TEJASWINI</span>
+            </label>
+            <label class="guess-opt">
+              <input type="radio" name="emotional" value="Both">
+              <div class="guess-circle">B</div>
+              <span>BOTH</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="f-card" id="mood-block">
+          <label class="f-label">Your Wedding Mood <small>I'm coming for...</small></label>
+          <div class="pill-grid">
+            <label class="pill-opt"><input type="radio" name="mood" value="The Food"><span>THE FOOD &#129368;</span></label>
+            <label class="pill-opt"><input type="radio" name="mood" value="Dance Floor"><span>DANCE FLOOR &#128131;</span></label>
+            <label class="pill-opt"><input type="radio" name="mood" value="The Love"><span>THE LOVE &#10084;&#65039;</span></label>
+            <label class="pill-opt"><input type="radio" name="mood" value="All of it"><span>ALL OF IT &#10024;</span></label>
+          </div>
+        </div>
+
+        <div class="f-card">
+          <label class="f-label">Leave Us a Note &amp; Advice</label>
+          <textarea id="rsvp-note" class="f-input" rows="2" placeholder="Share a wish or memory..."></textarea>
+          <textarea id="rsvp-advice" class="f-input" rows="2" placeholder="One piece of advice for married life..."></textarea>
+        </div>
+
+        <button type="submit" class="gold-btn submit-full">
+          <svg class="btn-wa-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.97 1.38-.51.08-1.15.11-1.85-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.31.38-.44.51-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.06 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.64-.08.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 203.97.3.15.5.22.57.34.07.13.07.72-.17 1.4z"/>
+          </svg>
+          <span>SEND RSVP VIA WHATSAPP</span>
+        </button>
+      </form>
+
+      <footer class="inv-footer">
+        <p>Sourabh &amp; Tejaswini &middot; With Love &amp; Gratitude</p>
+        <p class="footer-credit">Designed by <a href="https://invitebox.in/" target="_blank" rel="noopener noreferrer">Invite&nbsp;Box</a></p>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Lightweight Indigo & Gold Gallery Lightbox -->
+  <div id="gallery-lightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Photo Gallery Viewer" hidden>
+    <div class="lb-topbar">
+      <span class="lb-counter" id="lb-counter"></span>
+      <div class="lb-actions">
+        <button type="button" class="lb-btn" id="lb-zoom" aria-label="Toggle zoom">+</button>
+        <button type="button" class="lb-btn" id="lb-close" aria-label="Close gallery">&times;</button>
+      </div>
+    </div>
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+    <figure class="lb-stage" id="lb-stage">
+      <div class="lb-media-wrap" id="lb-media-wrap">
+        <img id="lb-img" src="" alt="" draggable="false">
+      </div>
+      <figcaption id="lb-caption"></figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="settings.js"></script>
+  <script src="../../common/opening.js"></script>
+  <script src="script.js"></script>
+<script src="../../common/interactions.js"></script>
+</body>
+</html>

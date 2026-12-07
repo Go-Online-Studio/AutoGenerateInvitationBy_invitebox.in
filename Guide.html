@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invitebox Studio · Beginner guide</title><link rel="stylesheet" href="helper/studio.css">
+</head>
+<body>
+<header><a href="index.html">Invitebox <i>Studio</i></a><a href="helper/index.html">Open editor ↗</a></header>
+<main>
+<div class="intro"><h1>Your invitation <em>studio.</em></h1><p>A beginner’s map to the five designs, the browser editor and the independent AI skill.</p></div>
+<aside class="studio-callout" aria-labelledby="invitebox-title">
+  <div>
+    <h2 id="invitebox-title">Make it yours with InviteBox</h2>
+    <p>InviteBox is our dedicated digital invitation studio. Explore curated themes, interactive openings, multi-event schedules, Smart RSVP tracking and custom designs that make your invitation feel like you.</p>
+  </div>
+  <a class="studio-callout-link" href="https://invitebox.in/" target="_blank" rel="noopener noreferrer">Explore InviteBox — invitebox.in</a>
+</aside>
+<section><h2>Two ways to create an invitation</h2>
+<p><strong>Website editor.</strong> Open <code>helper/index.html</code>, or run <code>Start Studio.cmd</code> on Windows. The editor asks for details and photos, then builds and previews the guest page in your browser. The creation flow runs in the browser, with no project server or backend needed on the live website. Your hosting service must serve the HTML, JavaScript, CSS and image files.</p>
+<p><strong>Standalone AI skill.</strong> Give the <code>invitebox-wedding.skill</code> package to an AI chat that supports skills, image attachments, Python execution and downloadable file attachments. The skill asks its questions in that chat and uses its bundled <code>build_invite.py</code> to create <code>index.html</code>. The person using the skill needs no separate theme folder. Chat platforms differ, so confirm Python and file output are available there.</p>
+<p>The editor’s Open preview link is only a preview for that visit. The invitation’s images are embedded in the saved HTML, so the invitation page does not need separate photo files. To give guests a live link, publish the invitation file yourself.</p>
+</section>
+<section><h2>Files and folders</h2>
+<pre>Invitebox Studio/
+├── index.html                Short home-page redirect
+├── Guide.html                This beginner guide
+├── Start Studio.cmd          Starts local Windows preview
+├── studio.py                 Local-only file server for Start Studio.cmd
+├── helper/
+│   ├── index.html            Editor page and form shell
+│   ├── studio.css            Editor appearance
+│   ├── studio.js             Questions, choices, validation, photo upload
+│   ├── render.js             Creates the complete invitation in the browser
+│   └── guide.html            Short link from the editor
+└── invitebox-wedding/
+    ├── SKILL.md              AI chat instructions
+    ├── build_invite.py       Makes the invitation site or standalone HTML
+    ├── single_html.py        Embeds design assets into one HTML file
+    ├── common/               Assets shared by the five designs
+    └── themes/
+        ├── catalog.json      Theme names and photo frame proportions
+        ├── crimson/
+        ├── emerald/
+        ├── indigo/
+        ├── burgundy/
+        └── terracotta/       Each theme has its own HTML, CSS, JS and media</pre>
+<p>The live site needs the home page, <code>helper</code>, and <code>invitebox-wedding/themes</code> and <code>invitebox-wedding/common</code> in the same relative structure. You can also upload the contents of the provided <code>outputs/website</code> folder. It includes only what the browser editor needs, not the Python skill builder or Windows-only editor launcher.</p>
+</section>
+<section><h2>Theme map</h2>
+<table><thead><tr><th>Folder name</th><th>Design</th><th>Photo frame in SVG units</th></tr></thead><tbody>
+<tr><td><code>crimson</code></td><td>Crimson Silk Wedding Invitation Suite</td><td>194.22 × 282</td></tr>
+<tr><td><code>emerald</code></td><td>Emerald Lotus Wedding Invitation Board</td><td>188.5 × 200</td></tr>
+<tr><td><code>indigo</code></td><td>Indigo Marigold Wedding Invitation Collection</td><td>584 × 674</td></tr>
+<tr><td><code>burgundy</code></td><td>Luxurious Burgundy &amp; Gold</td><td>188.5 × 200</td></tr>
+<tr><td><code>terracotta</code></td><td>Terracotta Marigold Wedding Invitation Collection</td><td>481.84 × 600</td></tr>
+</tbody></table>
+<p>Each invitation needs four photos. The positions use these source references: cover <code>coupleImages8.webp</code>, gallery 1 <code>coupleImages2.webp</code>, gallery 2 <code>coupleImages7.webp</code>, gallery 3 <code>coupleImages9.webp</code>. Their supplied source dimensions are 736 × 1104, 736 × 1105, 735 × 889 and 835 × 1061 pixels. The editor states each size at upload time. Other photo sizes are accepted. The chosen photo keeps its proportions. Its position inside the original frame can use centre, top, bottom or whole-image fit.</p>
+</section>
+<section><h2>Where to make edits</h2>
+<ul>
+<li><strong>Change a theme’s written content or section order.</strong> Edit that theme’s <code>index.html</code>.</li>
+<li><strong>Change that theme’s fixed colours, layout or animation appearance.</strong> Edit its <code>style.css</code>. Do not change the design tokens or motion unless you intend a design change.</li>
+<li><strong>Change one theme’s effects or page animation logic.</strong> Edit its <code>script.js</code>. Each theme keeps its own canvas, scratch reveal and gallery drawing. Its <code>settings.js</code> declares the images to preload.</li>
+<li><strong>Change an ornament, background or frame.</strong> Edit files under that theme’s <code>media</code>. Keep the filenames referenced by the HTML and CSS. The <code>common</code> folder holds shared audio, sample photos, paper texture, banner and shared opening and interaction code. A change there may affect multiple themes.</li>
+<li><strong>Change questions, their order, validation or framing controls.</strong> Edit <code>helper/studio.js</code>. Change the browser’s invitation substitution, upload, frame or single-file download logic in <code>helper/render.js</code>.</li>
+<li><strong>Change the AI interview or its output directions.</strong> Edit <code>invitebox-wedding/SKILL.md</code>.</li>
+<li><strong>Change server-side personalization used by command-line builds.</strong> Edit <code>invitebox-wedding/build_invite.py</code>. It uses Python’s built-in libraries. <code>single_html.py</code> packs that output into one file.</li>
+<li><strong>Change how the standalone AI skill asks questions or locates its assets.</strong> Edit <code>SKILL.md</code>. Keep <code>build_invite.py</code>, <code>single_html.py</code>, <code>common</code> and <code>themes</code> in its package.</li>
+</ul>
+<p>The browser editor uses <code>render.js</code>. The standalone skill uses <code>build_invite.py</code>. These are two separate output paths and need separate checks after code changes.</p>
+</section>
+<section><h2>How a theme becomes a page</h2>
+<ol>
+<li>The user picks one of the five folders and an opening. Fixed theme colours are already in the selected theme’s stylesheet.</li>
+<li>The editor asks one question at a time: names, optional family lines, wedding date, time, venue, address, chosen additional events, four pictures, optional message and WhatsApp number.</li>
+<li>Each event has its own date picker and time field. These fields are checked as they are filled in. The ceremony list can omit unselected event cards.</li>
+<li>At final review, the browser loads the selected original <code>index.html</code>, its <code>style.css</code> and its theme scripts. It replaces supplied names, event details and photos. It adds the selected photos and needed artwork into the one HTML download.</li>
+<li>The invitation keeps the theme’s original opening animations, colour palette, frames, music, scratch card, carousel and RSVP layout. WhatsApp opens a prefilled message for the guest to send. Internet is needed for Google Fonts, maps and WhatsApp.</li>
+<li>The AI skill follows its chat interview, validates answers, loads the same theme and asset files from its own package, then runs <code>build_invite.py</code>. The builder calls <code>single_html.py</code> when the requested output filename ends in <code>.html</code>.</li>
+</ol>
+</section>
+<section><h2>Run the website editor locally</h2>
+<ol>
+<li>For local preview, install Python 3 for Windows if it is missing. Double-click <code>Start Studio.cmd</code>.</li>
+<li>A browser opens the local editor. Leave its command window open while using it. Close it after you finish.</li>
+<li>Select a theme and opening. Use “Open sample invitation” to preview the original.</li>
+<li>Enter the names and wedding details. Choose any additional ceremonies and fill in each event’s date, time, place and optional address on its own page.</li>
+<li>Upload four photos, one at a time. Supported types are JPG/JPEG, PNG, GIF, WebP and AVIF, up to 12 MiB each. Check the face in the frame preview and choose framing for the desired subject placement.</li>
+<li>Enter an optional message, and give the WhatsApp number with country code.</li>
+<li>Review answers and edit individual fields if needed. Choose “Create invitation”, then preview the result. Use “Save HTML” when you want to publish a copy yourself.</li>
+</ol>
+</section>
+<section><h2>Publish the editor and get a guest link</h2>
+<ol><li>Upload the contents of <code>outputs/website</code> to a static hosting service while preserving folders. The site should serve <code>index.html</code> over HTTP or HTTPS.</li>
+<li>Visit your website and create a sample invitation. Test the opening, audio, scratch card, gallery, photo upload and frame preview on a phone and a desktop browser.</li>
+<li>When an invitation is ready, choose <strong>Save HTML</strong> and open that saved file once to check the photos.</li>
+<li>To get a public guest link without setting up a backend, put the downloaded <code>index.html</code> in a new folder. Open <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer">Netlify Drop</a>, upload that folder, wait for it to publish, then copy the website link Netlify shows and send it to guests. Follow any sign-in or site-claim steps it presents.</li></ol>
+<p>The preview tab does not create a public link. Publishing the saved HTML is a separate step. The invitation includes the uploaded cover and gallery photos; internet access is still needed for Google Fonts, Google Maps and WhatsApp.</p>
+</section>
+<section><h2>Package and use the AI skill</h2>
+<ol>
+<li>Use <code>outputs/invitebox-wedding.skill</code> as the standalone skill package. It includes the images and theme code needed to create the invitation without the studio or theme folders installed separately.</li>
+<li>Use it in a chat platform that supports the skill package, Python execution, image attachments and attaching generated files. Give the skill access to the four uploaded images.</li>
+<li>The skill asks details one by one, reviews the answers, builds a single HTML invitation and attaches it. If the chat cannot run Python or attach its output, this skill cannot deliver the file there. Use the browser website editor in that situation.</li>
+<li>The skill contains the reference theme photo samples. The creator’s own four uploads go into their generated invitation. They do not have to install the studio or other theme files.</li>
+</ol>
+</section>
+<section><h2>Checklist before sharing</h2><ul><li>All 5 themes appear in the editor.</li><li>There are 3 openings on every theme.</li><li>There are 4 required photo slots, with photo type and dimensions shown.</li><li>Event dates and times validate on the event entry page.</li><li>One-field edits work from the review.</li><li>Audio, opening effect, gallery, map and WhatsApp link work.</li><li>The generated HTML works after download and, when wanted, is available at a published guest URL.</li><li>The AI platform can run the included builder and attach the invitation HTML.</li></ul></section>
+</main></body></html>
